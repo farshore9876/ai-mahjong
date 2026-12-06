@@ -169,6 +169,12 @@ const SFX = (() => {
       tone(A, t, { freq: 392, type: 'triangle', peak: 0.18, decay: 0.35 });
       tone(A, t + 0.28, { freq: 293.66, type: 'triangle', peak: 0.18, decay: 0.6 });
     },
+    // 喜报盖章：闷闷的一声「咚」+ 纸面一拍
+    seal(A, t) {
+      tone(A, t, { freq: 150, to: 62, peak: 0.6, decay: 0.22 });
+      noiseHit(A, t, { freq: 700, type: 'lowpass', q: 0.6, peak: 0.3, decay: 0.08 });
+      noiseHit(A, t + 0.004, { freq: 2400, q: 0.9, peak: 0.12, decay: 0.03 });
+    },
     // 裁判驳回：两声低沉的「嘟嘟」
     foul(A, t) {
       tone(A, t, { freq: 140, type: 'square', peak: 0.07, decay: 0.16 });

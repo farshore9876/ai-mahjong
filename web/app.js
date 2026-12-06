@@ -996,7 +996,7 @@ function stamp(s, text) { stamps[s] = { text, until: Date.now() + 1300 }; render
 function setStatus(t) { statusText = t; const el = $('#status'); if (el) el.textContent = paused ? '已暂停 · ' + t : t; }
 
 async function startRound() {
-  if (running) return; running = true; closeOv(); showTab('table');
+  if (running) return; running = true; closeOv(); closeHuShow(); showTab('table');
   roundSerial++; newAbortGate();
   lastBanter = 0;
   for (let s = 0; s < 4; s++) {
@@ -1021,7 +1021,12 @@ async function startRound() {
     lastResult = res; saveScores();
     setStatus(res.type === 'hu' ? `${label(res.winner)} ${res.from == null ? '自摸' : '胡'}了` : '流局');
     // 先在牌桌上看胡牌那一下（印章、音效、飘分），1.3 秒后再弹结算卡；这期间点了「下一局 / 换人」就不弹了
-    setTimeout(() => { if (lastResult === res && !running && !ovKind) { showResult(res); aiComments(res); } }, 1300);
+    // 胡了的话先弹「喜报」（showHuShow），点一下或 8 秒后再弹结算卡；流局直接弹结算卡
+    setTimeout(() => {
+      if (lastResult !== res || running || ovKind) return;
+      const go = () => { if (lastResult === res && !running && !ovKind) { showResult(res); aiComments(res); } };
+      if (res.type === 'hu') showHuShow(res, go); else go();
+    }, 1300);
   } catch (e) {
     if (!(e instanceof RoundAborted)) throw e;
   } finally { running = false; pending = null; sel = -1; render(); }
@@ -1035,7 +1040,7 @@ function askRestart() {
 }
 async function restartRound(toSetup) {
   if (aborting) return;
-  closeOv();
+  closeOv(); closeHuShow();
   if (running) {
     aborting = true; paused = false;
     if (abortGate) abortGate.rej(new RoundAborted());
@@ -1393,7 +1398,7 @@ document.addEventListener('click', e => {
   if (a === 'slotup') { upSlot = b.dataset.slot; $('#fileIn').value = ''; return $('#fileIn').click(); }
   if (a === 'slotdel') return removeSlot(b.dataset.slot);
   if (a === 'atlas') { upSlot = 'atlas'; $('#fileIn').value = ''; return $('#fileIn').click(); }
-  if (a === 'result') return lastResult && showResult(lastResult);
+  if (a === 'result') { if (huShow) return huShow.finish(); return lastResult && showResult(lastResult); }
   if (a === 'pause') { paused = !paused; return renderSeats(); }
   if (a === 'restart') return askRestart();
   if (a === 'restarttop') { showTab('table'); return askRestart(); }   // 右上角的「重开」：在别的页也能点
@@ -1592,6 +1597,81 @@ async function goFromSetup() {
   render();
   startRound();
 }
+// ---------- 胡牌喜报（12-06）：胡了先在牌桌上弹一张红金「喜报」，点一下（或 8 秒后）再看结算 ----------
+// 和德州的高光卡不一样的地方：卡片从赢家座位飞出来；手牌一张张翻开（副露、手牌、胡的那张分开放）；
+// 番型用楷体大字「晕开」；最后盖一个红印章（咚一声、卡片一震）；×4 以上的大牌或你自己胡才有彩虹边和红金纸屑。
+let huShow = null;
+function closeHuShow() {
+  if (!huShow) return;
+  huShow.timers.forEach(clearTimeout); cancelAnimationFrame(huShow.raf);
+  removeEventListener('resize', huShow.place);
+  huShow.el.remove(); huShow = null;
+}
+function showHuShow(res, done) {
+  closeHuShow();
+  const w = res.winner, p = game.players[w], si = seatInfo[w], zimo = res.from == null;
+  const human = si.kind === 'human', big = human || res.fan.mult >= 4;
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const names = res.fan.list.map(f => f.replace(/\s*×\d+$/, ''));
+  const fanText = names.filter(n => n !== '平胡').join(' · ') || '平胡';
+  const tag = human ? '高光时刻' : res.fan.mult >= 4 ? '大牌 ×' + res.fan.mult : zimo ? '自摸' : '胡牌';
+  const av = si.char ? fileURL(si.char, 'avatar') || fileURL(si.char, 'portrait') : '';
+  const gain = res.deltas[w];
+  const payers = [0, 1, 2, 3].filter(i => i !== w && res.deltas[i] < 0);
+  let i = 0;
+  const t = x => x == null ? `<span class="tile back" style="--i:${i++}"></span>` : tileHTML(x, '', 'span', `style="--i:${i++}"`);
+  const melds = p.melds.map(m => `<span class="meld">${meldTiles(m, true).map(t).join('')}</span>`).join('');
+  const hand = `<span class="meld">${handWithoutWinner(p, res.tile).map(t).join('')}</span>`;
+  const win = `<span class="hs-win" data-l="${zimo ? '自摸' : '胡'}">${t(res.tile)}</span>`;
+  const bits = big ? `<div class="hs-bits" aria-hidden="true">${Array.from({ length: 30 }, () => {
+    const c = ['#ff4b3a', '#f2c24a', '#ffe7a3', '#d8261c', '#ff9f43'][Math.random() * 5 | 0];
+    return `<i style="--x:${(Math.random() * 100).toFixed(1)}%;--dx:${(Math.random() * 120 - 60).toFixed(0)}px;--r:${(Math.random() * 720 - 360).toFixed(0)}deg;--d:${(2.2 + Math.random() * 1.6).toFixed(2)}s;--t:${(1.8 + Math.random() * 0.8).toFixed(2)}s;--c:${c}"></i>`;
+  }).join('')}</div>` : '';
+  const el = document.createElement('div');
+  el.className = 'hu-show'; el.tabIndex = 0;
+  el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', `${label(w)}${zimo ? '自摸' : '胡了'}：${fanText}，+${gain}`);
+  el.innerHTML = `<div class="hs-card${big ? ' big' : ''}">${big ? '<i class="hs-edge"></i>' : ''}${bits}
+    <span class="hs-tag">${esc(tag)}</span>
+    <div class="hs-who">${av ? `<img class="hs-av" src="${av}" alt="">` : `<span class="hs-av dot" style="--c:${si.c}">${esc(si.ab)}</span>`}
+      <div><div class="hs-name">${esc(label(w))}</div><div class="hs-sub">${zimo ? '自摸 · 三家都付' : esc(label(res.from)) + ' 点炮'}</div></div></div>
+    <div class="hs-fan"><span class="hs-fan-t">${esc(fanText)}</span>${res.fan.mult > 1 ? `<b class="hs-mult">×${res.fan.mult}</b>` : ''}</div>
+    <div class="hs-tiles">${melds}${hand}${win}</div>
+    <div class="hs-score">+<span>${still ? gain : 0}</span></div>
+    <div class="hs-pay">${payers.map(j => `<span><i class="dot sm" style="--c:${seatInfo[j].c}">${esc(seatInfo[j].ab)}</i>${esc(label(j))}<b>${res.deltas[j]}</b></span>`).join('')}</div>
+    <div class="hs-seal" aria-hidden="true">${zimo ? '自摸' : '胡'}</div>
+    <div class="hs-hint">点一下看结算</div></div>`;
+  $('#tableView').appendChild(el);
+  const card = el.querySelector('.hs-card');
+  const place = () => {
+    const sc = $('.scene').getBoundingClientRect();
+    Object.assign(el.style, { left: sc.left + 'px', top: sc.top + 'px', width: sc.width + 'px', height: sc.height + 'px' });
+    // 卡片从赢家座位飞出来：起点 = 她的座位中心 - 牌桌中心
+    const src = $('#c' + w), r = (src && !src.hidden && src.offsetParent ? src : $('#me')).getBoundingClientRect();
+    card.style.setProperty('--fx', Math.round(r.left + r.width / 2 - (sc.left + sc.width / 2)) + 'px');
+    card.style.setProperty('--fy', Math.round(r.top + r.height / 2 - (sc.top + sc.height / 2)) + 'px');
+  };
+  place(); addEventListener('resize', place);
+  const finish = () => { if (!huShow || huShow.el !== el) return; closeHuShow(); done(); };
+  huShow = { el, place, finish, timers: [], raf: 0 };
+  el.addEventListener('click', finish);
+  el.addEventListener('keydown', e => { if (['Enter', ' ', 'Escape'].includes(e.key)) { e.preventDefault(); finish(); } });
+  el.focus({ preventScroll: true });
+  if (!still) {
+    // 分数从 0 数到 +N
+    huShow.timers.push(setTimeout(() => {
+      const num = el.querySelector('.hs-score span'), t0 = performance.now();
+      const step = now => {
+        const k = Math.min(1, (now - t0) / 700);
+        num.textContent = Math.round(gain * (1 - Math.pow(1 - k, 3)));
+        if (k < 1 && huShow && huShow.el === el) huShow.raf = requestAnimationFrame(step);
+      };
+      huShow.raf = requestAnimationFrame(step);
+    }, 1300));
+    // 盖章：咚一声，卡片震一下
+    huShow.timers.push(setTimeout(() => { sfx('seal'); card.classList.add('thud'); }, 1900));
+  }
+  huShow.timers.push(setTimeout(finish, 8000));
+}
 function showResult(res) {
   let title, body = '';
   let poseLayout, poseTiles;
@@ -1614,8 +1694,8 @@ function showResult(res) {
   }).join('');
   const rv = review.filter(r => r.think || r.act.startsWith('犯规'));
   const rvHTML = review.length ? `<details class="review"><summary>这局 AI 们是怎么想的（${rv.length} 条）</summary>${rv.length ? rv.map(r => `<p><span class="dot sm" style="--c:${seatInfo[r.s].c}">${esc(seatInfo[r.s].ab)}</span><b>${esc(r.act)}</b>${r.think ? '：' + esc(r.think) : ''}</p>`).join('') : '<p class="note">这局没有 AI 留下想法（内置程序只在防守、暗杠时写一句理由）。</p>'}</details>` : '';
-  // 高光时刻：全息结算卡。只在「你胡了」或「谁胡了大牌（×4 以上）」时出现，平时的结算还是普通卡片
-  const holo = res.type === 'hu' && (seatInfo[res.winner].kind === 'human' || res.fan.mult >= 4);
+  // 12-06 起「高光」挪到胡牌喜报（showHuShow）里，结算卡统一用普通卡片（全息卡的样式还留在 CSS 里）
+  const holo = false;
   openOv('result', `${holo ? `<div class="holo-tag">${seatInfo[res.winner].kind === 'human' ? '高光时刻' : '大牌 ×' + res.fan.mult}</div>` : ''}<h2>${esc(title)}</h2>${body}
     <table class="tbl"><thead><tr><th>玩家</th><th class="num">本局（含杠分）</th><th class="num">总分</th></tr></thead><tbody>${rows}</tbody></table>
     <div id="cmt" class="cmt"></div>${rvHTML}

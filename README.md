@@ -6,6 +6,8 @@
 
 ![DeepSeek wins; Claude replies in the chat](docs/screenshot-2.jpg)
 
+![The red-and-gold win card](docs/screenshot-3.jpg)
+
 ## English
 
 Play four-player Chinese mahjong (Tui Dao Hu rules) with three AIs — or sit out and watch four AIs play each other. Any seat can be GPT, Claude, Gemini, DeepSeek, Qwen, Kimi, GLM, Doubao, a local model, or a free built-in bot.
@@ -96,6 +98,7 @@ Turn on your proxy app first, enter its address at the top of the 「对手名�
 - **Personas**: give an AI a one-line persona in the roster, e.g. "very aggressive, pongs everything, loves to taunt" — it will play and talk that way.
 - **The same AI can sit twice** and play against itself.
 - **Review**: each round's result has 「这局 AI 们是怎么想的」 (What the AIs were thinking), with the reason for every move.
+- **Win celebration**: when someone wins, a red-and-gold card flies out of the winner's seat — her tiles flip over one by one, the hand name appears in big brush-style characters, the score counts up and a red seal stamps down. Your own wins and big hands (×4 or more) also get a rainbow edge and confetti. Click to see the full results.
 - **Referee**: if an AI discards a tile it doesn't have or claims a false win, the referee rejects it and the computer plays that move instead. After 3 missed replies in a row, the computer plays the rest of that AI's round.
 - **AIs that aren't connected yet** (CLI not installed, no key, wrong key) are replaced by the computer from the start (shown as 「·替身」, "stand-in"), with a single notice; once fixed, they play themselves again from the next round.
 
@@ -254,6 +257,7 @@ Open this folder with Codex or Claude Code and just describe what you want, e.g.
 - **人设**：在名册里给 AI 写一句人设，比如「很激进，见对子就碰，爱嘲讽对手」，它打牌和说话都会照着来。
 - **同一个 AI 可以上桌两次**，让它自己打自己。
 - **复盘**：每局结算里能展开「这局 AI 们是怎么想的」，看每一手的理由。
+- **胡牌喜报**：有人胡了，一张红金卡片从赢家座位飞出来：她的牌一张张翻开，番型用楷体大字写出来，分数往上数，最后盖一个红印章。你自己胡了、或者有人胡了 ×4 以上的大牌，还有彩虹边和红金纸屑。点一下看详细结算。
 - **裁判**：AI 打了手里没有的牌、诈胡，裁判会驳回并让电脑替它出这一手。AI 连续 3 次没回应，这局剩下的牌由电脑代打。
 - **还没接上的 AI**（没装命令行、没填 Key、Key 不对）开局就由电脑替她打（名字后面显示「·替身」），只提示一次；接好以后下一局自动换回她自己打。
 
