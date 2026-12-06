@@ -2,7 +2,9 @@
 
 **English** | [中文](#中文说明)
 
-![Game table](docs/screenshot.png)
+![Playing with Claude, DeepSeek and Gemini: speech bubbles and stickers](docs/screenshot-1.jpg)
+
+![DeepSeek wins; Claude replies in the chat](docs/screenshot-2.jpg)
 
 ## English
 
@@ -15,7 +17,7 @@ Play four-player Chinese mahjong (Tui Dao Hu rules) with three AIs — or sit ou
 - **Nine built-in bot personalities**, each with a Normal and an Expert level.
 - The AIs chat at the table, send stickers, joke about their own memes, and the end-of-round review shows why each move was made.
 
-> **Character art is not included** in this repository (most of it is fan art or derived from other people's work). Without art, seats show a dashed silhouette and the game works the same. To add characters, draw them with the prompts in [`提示词.md`](提示词.md) and upload them on the 「角色素材」 (Characters) page.
+> **About the character art**: the nine anime-style characters are AI-redrawn fan art based on the original designs credited in [`web/assets/characters/README.md`](web/assets/characters/README.md). They are for **non-commercial use only**; keep the credits if you share them. If you are an original artist and want a character removed, please open an issue.
 
 ### Quick start (about 10 minutes)
 
@@ -118,7 +120,7 @@ Except for Steady and Aggressive, every Expert is clearly stronger than its Norm
 ### Characters, chat and sound
 
 - **Characters at the table**: each AI is an anime-style character who changes expression while thinking, winning, dealing in, ponging or konging, shows speech bubbles, and sends stickers.
-- **Character art**: none is included. Prepare portraits, expressions and stickers with [`提示词.md`](提示词.md) and upload them on the 「角色素材」 (Characters) page (click a slot or drag files in). White backgrounds can be removed automatically, and new images are aligned to the character's existing portrait. Specs: [`web/assets/characters/README.md`](web/assets/characters/README.md).
+- **Character art**: nine characters are included — GPT, Claude, Gemini, Grok, DeepSeek, Qwen, GLM, Kimi and Doubao — each with portraits, expressions, mahjong actions and stickers. To add your own, prepare images with [`提示词.md`](提示词.md) and upload them on the 「角色素材」 (Characters) page (click a slot or drag files in). White backgrounds can be removed automatically, and new images are aligned to the character's existing portrait. Specs: [`web/assets/characters/README.md`](web/assets/characters/README.md).
 - **Credits for art**: if a character is based on someone else's work, record the artist and license in the 「署名」 (Credit) field on the Characters page.
 - **Change a character**: 「对手名册」 (Opponents) → edit an AI → 「角色（立绘）」 (Character). By default characters are matched by name.
 - **Chat** (needs an API or a subscription CLI; built-in bots use prepared lines):
@@ -146,7 +148,7 @@ Each AI makes about 15–25 decisions per round, each with a game description of
 | `web/engine.js` | Rules engine and the nine bot personalities |
 | `web/sound.js` / `web/bgm.js` | Sound effects / five music tracks (synthesized live) |
 | `web/portrait-tiles.js` / `web/pose-layouts.json` | Draw real tiles onto character action images |
-| `web/assets/characters/` | Put character art here (the repo only has the spec README.md) |
+| `web/assets/characters/` | Art for the nine characters; spec and credits in its README.md |
 | `tests/engine.test.js` | Rules engine tests: `node tests/engine.test.js` |
 | `提示词.md` | Prompts for drawing characters with GPT, and a starter prompt for Codex |
 | `AGENTS.md` | Project notes for coding AIs (Codex / Claude Code) |
@@ -160,7 +162,7 @@ Open this folder with Codex or Claude Code and just describe what you want, e.g.
 
 - Created by [@farshore9876](https://github.com/farshore9876).
 - Code written with **Claude** (Anthropic).
-- Character art drawn with **GPT** and organized with **Codex** (OpenAI) — not included in this repository; original sources are listed in [`web/assets/characters/README.md`](web/assets/characters/README.md).
+- Character art redrawn with **GPT** and organized with **Codex** (OpenAI), based on the original designs credited in [`web/assets/characters/README.md`](web/assets/characters/README.md).
 
 ---
 
@@ -173,7 +175,7 @@ Open this folder with Codex or Claude Code and just describe what you want, e.g.
 - **内置程序有九种性格**，每种分「一般 / 高手」两档。
 - AI 会在牌桌上聊天、发表情包、玩自己的梗，结算时能看到每一手为什么这么打。
 
-> 仓库里**不含角色图片**（立绘、表情包多半是别人的作品或二创，不方便公开）。没有图时座位显示虚线剪影，照样能玩；想要角色就按 [`提示词.md`](提示词.md) 自己画，再到「角色素材」页上传。
+> **关于角色图**：九个二次元角色是照原作用 AI 改绘的同人图，原作者和授权写在 [`web/assets/characters/README.md`](web/assets/characters/README.md)。**只供非商业使用**，转载请保留署名。原作者如果希望删掉某个角色，请在 Issues 里说一声。
 
 ### 快速开始（大约 10 分钟）
 
@@ -276,7 +278,7 @@ Open this folder with Codex or Claude Code and just describe what you want, e.g.
 ### 角色、聊天和声音
 
 - **角色坐在牌桌边**：每个 AI 是一个二次元角色，轮到她想牌时换「思考」表情，胡牌、点炮、碰杠时也换表情；说话时头顶冒气泡；还会发表情包。
-- **角色素材**：仓库里没有图。按 [`提示词.md`](提示词.md) 准备立绘、差分和表情包，到「角色素材」页点格子上传或直接拖进去。静态图可以自动去白底；立绘、表情和动作图上传时会自动对齐到这个角色原来的立绘。卡片上写着「立绘 8/8、动作 6/6、表情包 13/13」，缺图标红。规格见 [`web/assets/characters/README.md`](web/assets/characters/README.md)。
+- **角色素材**：仓库里带了九个角色（GPT、Claude、Gemini、Grok、DeepSeek、千问、智谱、Kimi、豆包），每个都有立绘、表情、麻将动作和表情包。想加自己的角色，按 [`提示词.md`](提示词.md) 准备立绘、差分和表情包，到「角色素材」页点格子上传或直接拖进去。静态图可以自动去白底；立绘、表情和动作图上传时会自动对齐到这个角色原来的立绘。卡片上写着「立绘 8/8、动作 6/6、表情包 13/13」，缺图标红。规格见 [`web/assets/characters/README.md`](web/assets/characters/README.md)。
 - **署名**：用别人画的角色当参考时，在「角色素材」页填「署名」，记下原作者和授权（只存在角色资料里）。
 - **换角色**：「对手名册」→ 编辑某个 AI →「角色（立绘）」。默认按名字自动配。
 - **聊天**（要 API 或订阅命令行；内置程序只说现成的台词）：
@@ -304,7 +306,7 @@ Open this folder with Codex or Claude Code and just describe what you want, e.g.
 | `web/engine.js` | 规则引擎和内置程序的九种性格 |
 | `web/sound.js` / `web/bgm.js` | 音效 / 五首背景音乐（现场合成） |
 | `web/portrait-tiles.js` / `web/pose-layouts.json` | 在角色动作图上画出真实的牌 |
-| `web/assets/characters/` | 角色素材放这里（仓库里只有规格说明 README.md） |
+| `web/assets/characters/` | 九个角色的图片，规格和署名见里面的 README.md |
 | `tests/engine.test.js` | 规则引擎测试：`node tests/engine.test.js` |
 | `提示词.md` | 让 GPT 画角色的提示词，和交给 Codex 继续做的开场白 |
 | `AGENTS.md` | 写给 Codex / Claude Code 看的项目说明 |
@@ -318,4 +320,4 @@ Open this folder with Codex or Claude Code and just describe what you want, e.g.
 
 - 作者：[@farshore9876](https://github.com/farshore9876)
 - 代码：和 **Claude**（Anthropic）一起写的
-- 角色图：用 **GPT** 画、**Codex** 整理（OpenAI）；仓库里不含图片，原作来源写在 [`web/assets/characters/README.md`](web/assets/characters/README.md)
+- 角色图：用 **GPT** 照原作改绘、**Codex** 整理（OpenAI），原作者和授权写在 [`web/assets/characters/README.md`](web/assets/characters/README.md)

@@ -35,23 +35,23 @@
 - 内置角色的动作牌面由游戏按这一手自动绘制。素材页用示例牌预览，普通视角的对手摸牌和暗杠显示牌背。
 - AI 只会被告知这个角色**有的**表情包，所以不会发出空图。
 - 没接 API 的座位（电脑 AI）也会在胡牌、碰杠、点炮时自动发对应的表情包。
-- 这里的图片可能是别人的版权作品：别上传到网上，别提交到 git。
+- 仓库里的角色图是照下面列出的原作改绘的，只供非商业使用；转载请保留署名。原作者如果希望删掉某个角色，请在 GitHub 的 Issues 里说一声。
 
 ## GPT 白龙娘素材署名
 
-角色设计为 ZipZipPipe。成人立绘参考原画第 4 张，Q 版造型参考原作者视频约 23 秒的形象。麻将动作和表情包为 AI 改绘，供本地试玩。 [GitHub 汇总仓库（从网上收集整理，不是原画作者）](https://github.com/shuaizenge/ai-girls/tree/main/characters/gpt) · [Pixiv 原画](https://www.pixiv.net/artworks/148186519) · [Q 版视频](https://www.bilibili.com/video/BV1tE9XBbErS/)
+角色设计为 ZipZipPipe。成人立绘参考原画第 4 张，Q 版造型参考原作者视频约 23 秒的形象。麻将动作和表情包为 AI 改绘，仅供非商业使用。 [GitHub 汇总仓库（从网上收集整理，不是原画作者）](https://github.com/shuaizenge/ai-girls/tree/main/characters/gpt) · [Pixiv 原画](https://www.pixiv.net/artworks/148186519) · [Q 版视频](https://www.bilibili.com/video/BV1tE9XBbErS/)
 
 ## Claude 橙发书娘素材署名
 
-角色设计为 ZipZipPipe。成人造型参考原画第 3 张，Q 版造型参考原作者视频约 17 秒的形象。麻将动作和表情包为 AI 改绘，供本地试玩。 [GitHub 汇总仓库（从网上收集整理，不是原画作者）](https://github.com/shuaizenge/ai-girls/tree/main/characters/claude) · [Pixiv 原画](https://www.pixiv.net/artworks/148186519) · [Q 版视频](https://www.bilibili.com/video/BV1tE9XBbErS/)
+角色设计为 ZipZipPipe。成人造型参考原画第 3 张，Q 版造型参考原作者视频约 17 秒的形象。麻将动作和表情包为 AI 改绘，仅供非商业使用。 [GitHub 汇总仓库（从网上收集整理，不是原画作者）](https://github.com/shuaizenge/ai-girls/tree/main/characters/claude) · [Pixiv 原画](https://www.pixiv.net/artworks/148186519) · [Q 版视频](https://www.bilibili.com/video/BV1tE9XBbErS/)
 
 ## Gemini 星星猫娘素材署名
 
-角色设计为 ZipZipPipe。成人造型参考原画第 5 张，Q 版造型参考原作者视频约 11 秒的形象。麻将动作和表情包为 AI 改绘，供本地试玩。 [GitHub 汇总仓库（从网上收集整理，不是原画作者）](https://github.com/shuaizenge/ai-girls/tree/main/characters/gemini) · [Pixiv 原画](https://www.pixiv.net/artworks/148186519) · [Q 版视频](https://www.bilibili.com/video/BV1tE9XBbErS/)
+角色设计为 ZipZipPipe。成人造型参考原画第 5 张，Q 版造型参考原作者视频约 11 秒的形象。麻将动作和表情包为 AI 改绘，仅供非商业使用。 [GitHub 汇总仓库（从网上收集整理，不是原画作者）](https://github.com/shuaizenge/ai-girls/tree/main/characters/gemini) · [Pixiv 原画](https://www.pixiv.net/artworks/148186519) · [Q 版视频](https://www.bilibili.com/video/BV1tE9XBbErS/)
 
 ## Grok 金发蝠翼素材署名
 
-角色设计为 ZipZipPipe。成人造型参考原画第 8 张，Q 版造型参考原作者视频约 29 秒的形象。麻将动作和表情包为 AI 改绘，供本地试玩。 [GitHub 汇总仓库（从网上收集整理，不是原画作者）](https://github.com/shuaizenge/ai-girls/tree/main/characters/grok) · [Pixiv 原画](https://www.pixiv.net/artworks/148186519) · [Q 版视频](https://www.bilibili.com/video/BV1tE9XBbErS/)
+角色设计为 ZipZipPipe。成人造型参考原画第 8 张，Q 版造型参考原作者视频约 29 秒的形象。麻将动作和表情包为 AI 改绘，仅供非商业使用。 [GitHub 汇总仓库（从网上收集整理，不是原画作者）](https://github.com/shuaizenge/ai-girls/tree/main/characters/grok) · [Pixiv 原画](https://www.pixiv.net/artworks/148186519) · [Q 版视频](https://www.bilibili.com/video/BV1tE9XBbErS/)
 
 ## DeepSeek 蓝色鲸娘素材署名
 
@@ -59,15 +59,15 @@
 
 ## 千问蓝白折扇素材署名
 
-角色设计为 ZipZipPipe。成人造型参考原画第 13 张，Q 版造型参考原作者视频约 53 秒的形象。麻将动作和表情包为 AI 改绘，供本地试玩。 [GitHub 汇总仓库（从网上收集整理，不是原画作者）](https://github.com/shuaizenge/ai-girls/tree/main/characters/qwen) · [Pixiv 原画](https://www.pixiv.net/artworks/148186519) · [Q 版视频](https://www.bilibili.com/video/BV1tE9XBbErS/)
+角色设计为 ZipZipPipe。成人造型参考原画第 13 张，Q 版造型参考原作者视频约 53 秒的形象。麻将动作和表情包为 AI 改绘，仅供非商业使用。 [GitHub 汇总仓库（从网上收集整理，不是原画作者）](https://github.com/shuaizenge/ai-girls/tree/main/characters/qwen) · [Pixiv 原画](https://www.pixiv.net/artworks/148186519) · [Q 版视频](https://www.bilibili.com/video/BV1tE9XBbErS/)
 
 ## 智谱黑白笔记本素材署名
 
-角色设计为 ZipZipPipe。成人造型参考原画第 7 张，Q 版造型参考原作者视频约 35 秒的形象。麻将动作和表情包为 AI 改绘，供本地试玩。 [GitHub 汇总仓库（从网上收集整理，不是原画作者）](https://github.com/shuaizenge/ai-girls/tree/main/characters/glm) · [Pixiv 原画](https://www.pixiv.net/artworks/148186519) · [Q 版视频](https://www.bilibili.com/video/BV1tE9XBbErS/)
+角色设计为 ZipZipPipe。成人造型参考原画第 7 张，Q 版造型参考原作者视频约 35 秒的形象。麻将动作和表情包为 AI 改绘，仅供非商业使用。 [GitHub 汇总仓库（从网上收集整理，不是原画作者）](https://github.com/shuaizenge/ai-girls/tree/main/characters/glm) · [Pixiv 原画](https://www.pixiv.net/artworks/148186519) · [Q 版视频](https://www.bilibili.com/video/BV1tE9XBbErS/)
 
 ## Kimi 星月披肩素材署名
 
-角色设计为 ZipZipPipe。成人造型参考原画第 6 张，Q 版造型参考原作者视频约 41 秒的形象。麻将动作和表情包为 AI 改绘，供本地试玩。 [GitHub 汇总仓库（从网上收集整理，不是原画作者）](https://github.com/shuaizenge/ai-girls/tree/main/characters/kimi) · [Pixiv 原画](https://www.pixiv.net/artworks/148186519) · [Q 版视频](https://www.bilibili.com/video/BV1tE9XBbErS/)
+角色设计为 ZipZipPipe。成人造型参考原画第 6 张，Q 版造型参考原作者视频约 41 秒的形象。麻将动作和表情包为 AI 改绘，仅供非商业使用。 [GitHub 汇总仓库（从网上收集整理，不是原画作者）](https://github.com/shuaizenge/ai-girls/tree/main/characters/kimi) · [Pixiv 原画](https://www.pixiv.net/artworks/148186519) · [Q 版视频](https://www.bilibili.com/video/BV1tE9XBbErS/)
 
 ## 豆包素材署名
 
