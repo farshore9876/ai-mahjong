@@ -1,0 +1,1718 @@
+{
+  "portraitCropTop": 384,
+  "bundledPng": {
+    "gpt": {
+      "avatar": "f1ae2789e918d3fb285ee2df669e6ea8679b6c136bda22fa1af2d3f2e300975d",
+      "portrait-blink": "4880507dd926b2f07fc77959bd6eac43fdba0d80039597d5429c723f38e0407a",
+      "portrait-discard": "7e61eb7e172a3611d9c0e57f4a069722411a0828ffd58c39ae8f8f74aaf66ee4",
+      "portrait-draw": "3d718fa7f39a0cb52ccc8e46ac80d6f903938f49c49dd6cda64636b6a08f72bf",
+      "portrait-fierce": "60b52ee7b676b15f428a4d1b541ab331039898e22bcd809a3248ad93569236d3",
+      "portrait-gang": "60b52ee7b676b15f428a4d1b541ab331039898e22bcd809a3248ad93569236d3",
+      "portrait-happy": "3329986ce8a4b1bf367f53a132bc8246973a8285dd25de0d3e3f0152595d6e16",
+      "portrait-hu": "e32d2065a4ba69bf0a4fa84d989dd7e315f29556f952ce48b71b328f8ebf5ccf",
+      "portrait-peng": "449455db21611493d345e91c221f2c8acc272a47befe3021aa8e3c7dc5fcfa17",
+      "portrait-sad": "7fab7dcf9e1c9497446689a18fcd709f6b0cae4d080bbdcb861a0b75139da82e",
+      "portrait-shock": "f570e3cbef516d025b15673ae8ee400b18cd9d778ee75407053741b4f117b3cf",
+      "portrait-talk": "c0305e02e727678e232b854a8d3b7f39f24264c8c57e72684a9e32f9152d91d2",
+      "portrait-think": "6c33716f2db82289c616009c40bf47bbd0d576d4a4e8c8d11c84b96af4848b8c",
+      "portrait-zimo": "e877456fb8df97ff6e5d1ca09b7cdcac3911c5b755dd22a4115848d601ec5836",
+      "portrait": "12dc7e9b3f4dda8fd806a730981c39fc2273a24c0295fa5b9d66cc8e87003242",
+      "stickers/bye": "0debeb23e2b971a644b80f847936da60d573bb7d9781d270c681744a2a89584a",
+      "stickers/clap": "ad4e380739c2398bfccfaff3223ddfe17a833a097084bd9c8e6dc83ea3f28f5c",
+      "stickers/cry": "be42234a1ef38415c1bbb2ecdaa1d4f0e2539310d94af2e05559ffba16b5a726",
+      "stickers/hi": "3a06038ef32bc6e919098211f9142bdd900456a0a131a05cd9d9a9a9ad7d359b",
+      "stickers/hu": "ebb6e4315abd7af43fde277ab895696c18fe89d6ce88efa3e7c4548b1495c400",
+      "stickers/laugh": "774821fd56e561a246d0c889efae086fb9f599c4f0f0234a1868630ba31ea3d8",
+      "stickers/shock": "d848690315e3a7422006a2d0e743eb66af22dc5892a3e3a9836035cc05e408d9",
+      "stickers/smug": "8bbe3e7209ef91795499b61c4828d3856944acfd06fad3c34f798cdd55a7a81e",
+      "stickers/speechless": "ca1159ebecc64213ddf94260aec5a1926efca5b0b925a5c6128510b75b6ebf58",
+      "stickers/sweat": "7d6e9f5ecdd28c85dc09b9417c6650772ed8bc2172c7c63eaddc6fa6133cdc8d",
+      "stickers/taunt": "072ce2fc9aa9a554d3ba1f19c6f975be1f9ce3e18dbc84484d801b1ffde5bb3d",
+      "stickers/think": "fd3907926b71b10965512c6813ece43e771dc9b5382fb544cc7d63fb554c32ef"
+    },
+    "claude": {
+      "avatar": "e40e7aa55d1e9813cd5f2451145be77aae2086dc48821e6e16daccd74f3a936e",
+      "portrait-blink": "df81664672b531f26bd45ee694cbeabbb2cf8c57bac1ce93aa89413fcba33f82",
+      "portrait-discard": "dec899d44042b600fb0871bf74c37856017384b45fdd484266d268fe58a98d9b",
+      "portrait-draw": "38d49623c57f694daa1cb576eb04eec672ebe8a8c57d1ac514c831c478648c67",
+      "portrait-fierce": "9120e8daba61e54844b7ce4c237bee6158ecf939c929dc23aee2bc74eb32b281",
+      "portrait-gang": "9120e8daba61e54844b7ce4c237bee6158ecf939c929dc23aee2bc74eb32b281",
+      "portrait-happy": "6142e47e2517fa8c60bd439f570a8422df09efddcf80896649c0d559a14aa126",
+      "portrait-hu": "7f8fa959bb288ad7c07998b0314cb85e065ea82e9b29b78b5af7d85696ba790e",
+      "portrait-peng": "3f8fe10aa690d79d7dd8dc4201f42540485259eca4496418e197157906c27837",
+      "portrait-sad": "5f4ac61d46538c80260391cde405cbd47b3e4b03e92a978195c2e4d61efcc5df",
+      "portrait-shock": "ec874f42d0be61dbf259fcd0dd00998284637d481d00c6a76b80bb849a165918",
+      "portrait-talk": "198c72762833f3d7f92860210546fa5835c63ac5f69ef9fa58dae92744dbd506",
+      "portrait-think": "3147c6be28b920e2650d5fdf76450f43d2f320b05cf98ca12d90caba327416c4",
+      "portrait-zimo": "7aae564096d4aeb2a1f8ea00bd71eb3b75efd509b46a222db1ccbf09635bb62b",
+      "portrait": "dcaa08c66e945510c54b4c88fd6d507a08e775c0154c299a51a5d668ffb4355e",
+      "stickers/bye": "664ff20ee890a1394c67428781723c3f1101c6cf131c1adad648e66c25f6679a",
+      "stickers/clap": "23aeccb0c0c347fce295beb758c90fdf564f1ac9d1fdd594491467844caeea8b",
+      "stickers/cry": "303b4a888b564cf55127e2f85f21f774d0eb98d371663ff6892a74a24be99ff3",
+      "stickers/hi": "f0e72c30633d973b39f51ae560b2d91bbec641406094c8be57f49529e4d0ac0c",
+      "stickers/hu": "b91cfddea0b2ffa92c91b09159b702c771b31836fc73fede3970c8132edb809f",
+      "stickers/laugh": "2644d274eade24dd786be11dd0a73cfb076d959459d6b759a5f7a4d917347508",
+      "stickers/shock": "07122c342cd5115dda16a7edb78d6f05272109d028cc389b678d7cb47dadec71",
+      "stickers/smug": "2cb6b9fedae9418ad66e76e1850fdc96a1a7c3dae807ccc438940a3dfd9383c8",
+      "stickers/speechless": "e4c0dd961971528760db0a056087630c944d3f40604320568fe2c37676620b25",
+      "stickers/sweat": "ccb40b4346651e67f951d20ff7d931d9c9b7f70ccec2a87a2d744b2557669285",
+      "stickers/taunt": "f6f7043f98b497fd23a4a7651144f3469182274b658a04e53d10cf0150029af4",
+      "stickers/think": "0741384697ed5e497337a3a3e935bb6916de4bf04c5d47022759b71c1b2f797c"
+    },
+    "gemini": {
+      "avatar": "40a86ca0b96bccd461fa7eb5fc7e4966451cf8c44bdb7b9dbb9f4083257968b8",
+      "portrait-blink": "e195dad24bc28c56fc03067398ea1c2be9bbc335c4176d815a5636c226953ba0",
+      "portrait-discard": "421de1684ac88428a13852be334e814e7528289806693d450e48724e36708531",
+      "portrait-draw": "454dd4310628d26052358a630d570d53c06027aecf0c85f40d3993684b36468d",
+      "portrait-fierce": "3113b5502a9c021c8d461d564bf911d7a5a4049d1e9e3962b82f5a3c542e382e",
+      "portrait-gang": "3113b5502a9c021c8d461d564bf911d7a5a4049d1e9e3962b82f5a3c542e382e",
+      "portrait-happy": "bbc581d6abe2b6317c80a11abed4c2ae1b1424b791587275a4dfcccbb0bbefaf",
+      "portrait-hu": "42b150ae1e5ec18ec969e1cfb57cf658f6708b8f0fa22bf368b2c810991c258d",
+      "portrait-peng": "0e0e8ea15a7a8972143917c483f0d288849f3c9340a5a783b3339ef694f062fe",
+      "portrait-sad": "53605455ea5327ac15382aeb8c1b0883090bd6fd2598231526f545b19835157a",
+      "portrait-shock": "3a5d8589faffd5e029c2b2f00a6822bf9042d58f6112b0c07574bed401588ecd",
+      "portrait-talk": "8fba305a7331d0b88f8df1406452d44b805a2355bbdb2f7cb341d6b84c9d7720",
+      "portrait-think": "fcee59e94d13682e394e0f5c29aefe085297d3b164e1767270a6b8754ebebc17",
+      "portrait-zimo": "b28177a615237e8d2883326ee44bcc4e602b11ca91c7a8ad3fe830f59b0fd0e1",
+      "portrait": "995a23706e64064adb15d3867181c75a87a00fd3948be5e873274c47ae0b2474",
+      "stickers/bye": "0c48931ca9ecbc02d2c0cabcb75176bd01fda4478d6948115e2ce491f68230c2",
+      "stickers/clap": "7501d3252d7da5ef1db979813fbd4154990393741561542d2d8499dec0ac0bb9",
+      "stickers/cry": "923c0671dfc2f2c00df3321098b1b3ca64103c91edba46e7c5c3038a6e59fe57",
+      "stickers/hi": "50a4a2278a7ef9aa1f2410105ff45e5f44fa28868bdc8510f981f88e8edb9cb8",
+      "stickers/hu": "5a2ca282f285076df73aaad43c22a9da6da9d3876599f7e981de037a952ad2b1",
+      "stickers/laugh": "bcbf661fad0af5a59178f047b95da74b0fc6c551bda4fcdeff7dee05bc939845",
+      "stickers/shock": "3d759d615c74df1e8a9a05c8741ce3cfcac12d4632eb6e5ec4a3dc1c19e07a2b",
+      "stickers/smug": "849cc37288753447ac3683dceac81f8d2fb71a07ad182a9d185b5fb70fa65c79",
+      "stickers/speechless": "7c58bdc3920baeada9868e690b047a7f142b2137fe4dd2eafc36f913224dd83d",
+      "stickers/sweat": "803e71518e5b7f4fa09f482433463c414b8289e575f97dcfb2edad5b9b48d5e5",
+      "stickers/taunt": "60136545661567647a3b522e2f191414b74568f930324d4d0a32337f496e9cd7",
+      "stickers/think": "55180ef9d105f1225e8f416774f948b88234ccd695d8e12b3b73f1f0fc661521"
+    },
+    "grok": {
+      "avatar": "7aa208f466642a00edc1fce9ebb12a24b6bd2d059dc82f49f47e26671c561c57",
+      "portrait-blink": "31927a8ff823162050d56c4ccc7d8b71fa2ec9c5c6f5960c88246e048903acc8",
+      "portrait-discard": "9dbf7c2401ab1336690b66cabc0a4de6689efaf58c25558a21bfe78461daaadd",
+      "portrait-draw": "407772a337666aa57006638368df014be61ee18d4c416962b546afe365642eba",
+      "portrait-fierce": "3d10a2df2a8083cfc8779c49caa295c9cdace0fccd4a07182530f3c6d23ab5c3",
+      "portrait-gang": "3d10a2df2a8083cfc8779c49caa295c9cdace0fccd4a07182530f3c6d23ab5c3",
+      "portrait-happy": "02144bdaabd0745ec91be326de39f67ed6228f2c1b26e605e4c0c4b61a00accc",
+      "portrait-hu": "aeb9c7e1824fd65fb6cb632a19121936fa597a4743a104d282c9853692408d3d",
+      "portrait-peng": "bfca10925374da76acb60454b463af92c6cb71d71156713e1e4bbc7e5a7a4aaf",
+      "portrait-sad": "1418023995099b5e00e9c47d1fc565e72b5ab00d0bd423d3995d24905f72c1d5",
+      "portrait-shock": "1125fe129b332f182f73a7d66577282514cc1d4379de227f97250d6ba8e13ec0",
+      "portrait-talk": "0e1e242ba54054cd8f93cfeb60ee0dcaf2bf61a36d67b67833ffb7ad287fd78c",
+      "portrait-think": "99b5a0586d6abe69bf9afa0bc5cf254402bf191ab297febba4d2d105183736c7",
+      "portrait-zimo": "b50f670fa7ff97c9c4cf3c095d606073124751e8673daa0b3a8d6049fac531b4",
+      "portrait": "a03367e7935808843a23cf286730779b2c5d895ec3680234746a53a1c965175b",
+      "stickers/bye": "fe1650360319338ae58e7bf4cfc5098b179842c1a66e04a665f9c0a07b279f84",
+      "stickers/clap": "93e857d3e7af0d226c189c536b10012f8520d944a87ad86b718c02729b823dc4",
+      "stickers/cry": "543b17554834cc8b63a2f04564fc95c629344db6fd9a4ce5d73cb11d6024569b",
+      "stickers/hi": "14b0264d8b8f803c1d964f40cea7f57e9f0bfd77d4fa545b95818d2c5a31869e",
+      "stickers/hu": "6854ad04de63ef4acdbc03ded49b819251a05bbfb126e1d6ecfd67fe25b38ce0",
+      "stickers/laugh": "36bd04d9650a9a9018ed7ead3ee95f5bfc3f7aadf3a4feefe8655ce3587560ba",
+      "stickers/shock": "9009b9fcd67a969f142f0dd893b4f2ebb0825d1f7d3c85fc65a5b5584320e720",
+      "stickers/smug": "83a99f12fa38fc71c72da54b33a9d4499ff8ba8da4e05d526e4b4bc4717e487f",
+      "stickers/speechless": "10c99b06c27ad5b9e7da21ca8214388a3dd2c34af1d02ddd14decaa72f04b509",
+      "stickers/sweat": "153b778bf8aa7f0abdc9b6e5a53aa781d8e97f6847a6351ecb991ddbb75ecd30",
+      "stickers/taunt": "445bc82aea49513843847b8556292c4d9c1526ac0d62e298376edbae3b74e0b2",
+      "stickers/think": "ea8aae20126186425ae75050df222330451f3a340ccea2d4581a479c3fe8b12c"
+    },
+    "deepseek": {
+      "avatar": "caab889dced908a2a2822465b2d850e82db42e0d89dfab6b53cb291df86650cc",
+      "portrait-blink": "87a047a5e182a1180a4566fea7ab5d88c8b0ed1d754e34593097960d62b2890b",
+      "portrait-discard": "3afd264df8822a5decf968a0ef142574db75cdc024ae6c5c9ddaa0bf0cc9063f",
+      "portrait-draw": "1fa115ca59bb49211e70f7911bc846dd05df9da287f45e90e39881ea9e1ddb8e",
+      "portrait-fierce": "84f8a25d8d2c58e538b3daa23ae734da0fd301f81a552f3fb4aa1bfca57d1081",
+      "portrait-gang": "84f8a25d8d2c58e538b3daa23ae734da0fd301f81a552f3fb4aa1bfca57d1081",
+      "portrait-happy": "923201ebbd28fa283af15f0e396b05821044d475bf10d28d073cd766ab8f1ae3",
+      "portrait-hu": "c15820ae7f2edb1401e132aad23e9e51e414ccb39f98d8f0a836b4eb1c265069",
+      "portrait-peng": "67b4df460d771e0fca9c9b9d779cd771f0fe6697405e2b272e677a9d485826a3",
+      "portrait-sad": "49130482a67ea1e28b7285b65932628e25ef4458ddc097f712e38950ba023b4f",
+      "portrait-shock": "26a7065cddc6125a80c35ac7b51d038b7074e09d5f5241c689b87f8da242563b",
+      "portrait-talk": "ab9b8ea8f3643932c60aec0429ebe0cc871e0a43e553136993357b62b08e6353",
+      "portrait-think": "3fe39e2eab0cc27d40721cf3d1fdd18aba8f221db758cc2ef1d307ed318f3ecb",
+      "portrait-zimo": "5085fb5d10acd2f70b8cbe24d39e93b41bd39a371c09420d5821f69b2dad1e18",
+      "portrait": "e29b378b03ec83d6f4c5d9345238ae89c610efbd131d5cfe52b7ab3d80bd0112",
+      "stickers/bye": "e6645416d01cef6ef630daba1bd5e8094eccbeb90642c62131f3c831e2a7107b",
+      "stickers/clap": "36081f211484ed77ab8ef65eb7ae7883592c332b4de0517a3964efcedabc5539",
+      "stickers/cry": "96cb2095a173517b827e766111b4e421e6fa323958cc8f39e6ffb2059a34dd35",
+      "stickers/hi": "cda024b0873c7ea660a1e6099887722e4f5109cef8f714ddf022975ba995c4ad",
+      "stickers/hu": "4ba470ee4d96fc2b86dc7940faec1a241b46444d168bcde88875df488e957c23",
+      "stickers/laugh": "6cccc2bae7700bf015fcb30a640e7ff7489cae13c5c6f2847f07139a4726c147",
+      "stickers/shock": "7b88086d3fb6e8d654e4fcdeaa630797f984d08450880132413d443985b48089",
+      "stickers/smug": "8a80ed4a6ad8baf9a1bd2ce9a85cd12493bb57c1ccd4612243880724a5a9d7ac",
+      "stickers/speechless": "c0da445c0d65a40a95a28f9cd1be4dbd6caec42f3bc9e27b78d6a140c86ea941",
+      "stickers/sweat": "552f33894fa574d8ffc2953348b890a9c806ea5db243f8519b727d4f9a681fe9",
+      "stickers/taunt": "b67da0ec69a15e3dbcefb07522fa261f8ea85449e1178d61e0f23ff1cccd2c26",
+      "stickers/think": "7211d67cd5085d3371c8d13fe18f1b1903efb02eb778a61f36ae1517415c0946"
+    },
+    "qwen": {
+      "avatar": "fdc696842bd3b6e3e6d30950c16368edaa934f3a23d31206777b8bb39467b7a2",
+      "portrait-blink": "3207f383bf55884b96b6dce77bbfc2afa5729e36377c90a5d5fea21ea7365dc6",
+      "portrait-discard": "64e2356a8b8cfb87809eaf9125ee07a8c6938cd29d19c8585928f8d61b6f0795",
+      "portrait-draw": "8323fe9c68896e589be31b58426db600220d9325f0783d22458279f00fb0c3bb",
+      "portrait-fierce": "f5fa16d35872e8c90b549eb972b3b6f1954ff7a2cec926ebe2f909fc73b8e429",
+      "portrait-gang": "f5fa16d35872e8c90b549eb972b3b6f1954ff7a2cec926ebe2f909fc73b8e429",
+      "portrait-happy": "7ac90611ad80c762fa5eeebc838904625565f88341bedb17d68af54d746c2917",
+      "portrait-hu": "e356617036c4f88c49572664f038eb0908b0e16f11b3bea4a91e8f454102924f",
+      "portrait-peng": "d38455fde4f5975ec5c171238f48968e562c937ace21c48e67c140067d05a499",
+      "portrait-sad": "49418b8f533c9ca7e566698a6e16609fcb03d277c352056155a2a0b332fda19c",
+      "portrait-shock": "1e6b8b6f23e355c1836ee0587b3aa0ff81025785de4526fe5ff07fabdae11f48",
+      "portrait-talk": "82ef65bd96978a521d51a57e330f0240f165dbec02a03a00f9a7a874e2f06a1b",
+      "portrait-think": "f926a487839664732fd29d4e39a2c9522d91f457cc8d3fd8b6275b119f04d977",
+      "portrait-zimo": "2fed793527bbcb85558ec8d0099b0ff08a8045a16813cc0e3e8e570bde10e2ae",
+      "portrait": "21e83ed588591bf3c58250512149235e48ce1116a97a0402a244d0320f838c01",
+      "stickers/bye": "2d804b59b50d8a8ea492e4e30e9a884a349dfee5c3a38eff37cb65b59f4d51c8",
+      "stickers/clap": "f3f1a875fbe818f172ffd5bc967b2147a228367971d5a218e552ae4991f203ad",
+      "stickers/cry": "b8caaaa66fe570f3c5852532c1416683adbb4f12c645fdf0e5e21045ee810574",
+      "stickers/hi": "cc7328135968f76b5ff1366a22a47343623defa3c605de1cdb8cfaa8ca87cfa3",
+      "stickers/hu": "24322e70079c68e55b056419973f605bc92b0649e911829f720364d443f33cb0",
+      "stickers/laugh": "e2a4cedd036242c6845cd762fab00d8db1b27637ef08f3695e05699b955987ab",
+      "stickers/shock": "54c65e7f98ca86c1054a8bef61d9e404e5b55ae30e33174e3d411064636bc134",
+      "stickers/smug": "62d71bc17c4c737d6bf123642661e239e147d7c29ed14d52d5f3eeac308644d4",
+      "stickers/speechless": "1211b44882f47bc881e3e0e1f601d5bd762348cfbbf46fdf3769b0ec08ffee13",
+      "stickers/sweat": "67ce3de952e1bcb8a6daf420c7b3569c7877eb2414c72bf30f5cac552bc503f0",
+      "stickers/taunt": "5ecc9492132934efad57d0a88d9cfe2520dd1c834796d1ef5d99b4ffb565dace",
+      "stickers/think": "10fbb78ef08859fcb445802df4cf53f8ec7120a5714df9b8d180909143f8f313"
+    },
+    "glm": {
+      "avatar": "7054572042230003ecc133c9b630dcb9e8f32ed4d4e34e5906be3b9b33856887",
+      "portrait-blink": "a5383af62b0df15acaf9d7a9dcc6ce13362653bde9fe7fe71d45f4f8e38e998a",
+      "portrait-discard": "96a72c29e77609ab2e8ad5c142a3d7ed5c37db3221442960bfbb14c6bc1ddf81",
+      "portrait-draw": "b8ea0a84aa29cddf500d275c3a6403a484477d46e049e2eefffbcb2bd4236873",
+      "portrait-fierce": "e5e62b9612031c88be3e1b9394d57fb80c2656f303b2fb5aaac9e577a9251072",
+      "portrait-gang": "e5e62b9612031c88be3e1b9394d57fb80c2656f303b2fb5aaac9e577a9251072",
+      "portrait-happy": "70a14eceafb085a1afa5de015fd4632396b8772a1aacf613e67fc0f6f9133655",
+      "portrait-hu": "48101e240107bdc5d50bb2e7f44ab7f8bd2499e3dea7527db6a123ebf31151e7",
+      "portrait-peng": "dc2f98131f96c253b393e42c1fcf5f98f52cc4ad527026e209e876d9222d24a7",
+      "portrait-sad": "dfb88d66a0764878ac490084ae688c0de9fcdca0aa345200a3df43eeea9aae05",
+      "portrait-shock": "be3c555513dc826dfbaca18cbf22af1f723609e74f32ca8dfe96e69375cc4387",
+      "portrait-talk": "d582027ae372e1845b250ad3350e7bc4e28121c3568a56afb617ee2256a9964a",
+      "portrait-think": "2f7037caf86d76996fba8a0aacf1137941a2a90a5dd65e120f28cf8a2442768c",
+      "portrait-zimo": "e92e0f218059faa5f865d413ff0c9149b8277c2d53bad6949ff30b0b29d64ffa",
+      "portrait": "96491d0abc9e9c675ead1d923a1550f4c95153d7d282b8fb934d214d9636a28a",
+      "stickers/bye": "3df52f999c1560d3648259d99e838f51f7c23c4bb72491808615c289f64dd2df",
+      "stickers/clap": "f61f4c1db00d4545ab8d797f07f3ce749d06c55126f2e512c20e833e3eae994c",
+      "stickers/cry": "f58683cf8a786767df918768da8f831268c030f61ba2dee90504c3b8e8248da4",
+      "stickers/hi": "16a4e4e14361c66eed8f51c81a13b78c33d31c2f037c03972c865629ac3ead43",
+      "stickers/hu": "cc69956b9f1f6f167bffbcda82ef0ade8f1666cfc2be1bee248979c81f9c9364",
+      "stickers/laugh": "21bc5afca2855d381e0b1bbc65353f271b33f2603fa379763fcf5be41cfd109e",
+      "stickers/shock": "392aaf845f6c3aed645b5e4f133fcac503ae9801c5264a2cbce705dc1ec216a5",
+      "stickers/smug": "7299091a20c79077b7c316f4545d75c128cdd82c2ab46100f33d14b5c2a9a46f",
+      "stickers/speechless": "5b67c1424e26ba9cc4dc9f4c5b456e5ff8e658bb7b79a95232e591624f36864a",
+      "stickers/sweat": "7617eece71ef0142a4a37562901476cbfe3786c5d2bb2b4fcc8276af8fa962a8",
+      "stickers/taunt": "2f942d67aceb8cd8064b1ddbc6873274f7b7374555a15b5b05e344887804188f",
+      "stickers/think": "3156cd00c769dded3c8ba56e7f2d50cf7210e75bba2d422ab5a68887b8556147"
+    },
+    "kimi": {
+      "avatar": "5c5510f5928653390b4ddfc273f09f50b44549252c1bf28f36f917882e2f9dab",
+      "portrait-blink": "59b0aebe25fec8751a7f99737570a2d6a7388fd770943b1d156eb6d22bb79ca2",
+      "portrait-discard": "d9210de86485aedc6954ae867b8c566538f26c91c085d2fc5a9d9fbd6989c527",
+      "portrait-draw": "ed08bf61e1749cf1ab275cfb8fc7fd9c3404b1dc0621a23a247000b6f7a11ca0",
+      "portrait-fierce": "fea5c8dfbaccee490809ee2f1ed01c920a2bce9b0a97a3fe2adbe3fe00a26033",
+      "portrait-gang": "fea5c8dfbaccee490809ee2f1ed01c920a2bce9b0a97a3fe2adbe3fe00a26033",
+      "portrait-happy": "a8a04c528fe43f23b61a5ba7820f5a3818b37809b56782a89dc8d8d7b76aeb48",
+      "portrait-hu": "adef39b0829e6f6f0eda65e5ecd05944af334ed7521c1007351e18f579c5c799",
+      "portrait-peng": "0f34b93b6335a386e16800c12a3d4743e100842d4bc64d6351d32f7d4c3d4698",
+      "portrait-sad": "d227633d62a8ab41d7c500386329dfdbcdee0aff6ab784f41922509cdf10eb20",
+      "portrait-shock": "270b879937ba6bfc0385823851f4ea29a130229328a5b4c05159e64db0f9b844",
+      "portrait-talk": "e7559bca460c21a50938596333833d23fb2a1113852e5a1a36b0b5ef7a271312",
+      "portrait-think": "b7cdf3280bfbf8de039cc634a6a3f3da3749d9786c6d8c5e72763e211977e61f",
+      "portrait-zimo": "2e416c86160dbc3ac71991c2cdfd7ba5b355953262018aa7e3ccb127676f7ede",
+      "portrait": "e7b1f7f6469e5699c3fd03f2733eb8e5f52b2aeb722aa1a9f577cbf77cfecb6d",
+      "stickers/bye": "6ce1d5836b8e289934016e3ab8cf042260f47ddeced1d1dd06fd0c82e2c674b6",
+      "stickers/clap": "9e3b06fd1d40b02e6af3abd234edc94923ee5455535a811cb51add8ccffd8b31",
+      "stickers/cry": "dfad10aebc317daad9b9c28b502a399d0b5ccc9462b08e864130ad652c54d2ea",
+      "stickers/hi": "dbb9f0a072d9c6f798044c89bf97e657a2b115fc80d96a1b410ef97f62e0f37d",
+      "stickers/hu": "6d25b456a61a18e012ab447a700c2270b71b2ac2bfc13de91de01454af7b33fd",
+      "stickers/laugh": "ae62ce7101adc32f010bc70efa375523c72e3e017ad4e5df1e6f62e0b6769d86",
+      "stickers/shock": "c11f0b1b45ee0bf20cbce499273ab60009884893ad68e0c02fccbbe1686d6b15",
+      "stickers/smug": "5ee4337abdea7479a78dc1a735a769a2728a4a2088a39f07280ef97902f47eff",
+      "stickers/speechless": "f5575b11d201c114da9df62a76610ccfaca66c6f000322e4917edc3374b11d4a",
+      "stickers/sweat": "c3cd0d88a39eb7873b16fcf7be06465ef743dad4402abbcdf96929f70d6e2422",
+      "stickers/taunt": "9d87092b0bc673a3b4c2be4a2e69604bc0ea6af4b5d532a6bb57e822bb0fea9e",
+      "stickers/think": "54fa37283c2d1a3c40e97b4b8e22a1b4ca5e1271b3bea03709dd78a95332ab12"
+    }
+  },
+  "actions": {
+    "gpt": {
+      "draw": {
+        "sha256": "3d718fa7f39a0cb52ccc8e46ac80d6f903938f49c49dd6cda64636b6a08f72bf",
+        "layout": {
+          "faces": [
+            [
+              412,
+              840,
+              443,
+              838,
+              443,
+              882,
+              413,
+              878
+            ]
+          ],
+          "originalBack": true
+        },
+        "webpSha256": "e3dcd5dd1b00adf9be0088a32eea11fe9f6b43e71fe588395c7572913fe7fbd2"
+      },
+      "discard": {
+        "sha256": "7e61eb7e172a3611d9c0e57f4a069722411a0828ffd58c39ae8f8f74aaf66ee4",
+        "layout": {
+          "faces": [
+            [
+              343,
+              1357,
+              377,
+              1358,
+              383,
+              1403,
+              337,
+              1403
+            ]
+          ]
+        },
+        "webpSha256": "a6924caeec5a3b8eec397dd2459e2e2a4bc0d4c49e7bf015ffdb38cdf6fb2df6"
+      },
+      "peng": {
+        "sha256": "449455db21611493d345e91c221f2c8acc272a47befe3021aa8e3c7dc5fcfa17",
+        "layout": {
+          "faces": [
+            [
+              412,
+              1172,
+              477,
+              1172,
+              478,
+              1247,
+              410,
+              1247
+            ],
+            [
+              485,
+              1172,
+              548,
+              1172,
+              550,
+              1247,
+              483,
+              1247
+            ],
+            [
+              558,
+              1172,
+              620,
+              1172,
+              623,
+              1247,
+              557,
+              1247
+            ]
+          ]
+        },
+        "webpSha256": "b83d9ecda417d1be7c9775d2ea6701ff4d6387cf81fe5b918e3ebb8a02e7b2aa"
+      },
+      "gang": {
+        "sha256": "60b52ee7b676b15f428a4d1b541ab331039898e22bcd809a3248ad93569236d3",
+        "layout": {
+          "faces": [
+            [
+              438,
+              1265,
+              485,
+              1265,
+              488,
+              1320,
+              438,
+              1318
+            ],
+            [
+              492,
+              1265,
+              540,
+              1265,
+              542,
+              1318,
+              492,
+              1318
+            ],
+            [
+              545,
+              1265,
+              593,
+              1265,
+              595,
+              1318,
+              545,
+              1318
+            ],
+            [
+              615,
+              1207,
+              660,
+              1215,
+              648,
+              1262,
+              603,
+              1252
+            ]
+          ]
+        },
+        "webpSha256": "c6800d18a9842d90267e5c532998c59fb36ede27ec3efb9e1045c9e220192962"
+      },
+      "hu": {
+        "sha256": "e32d2065a4ba69bf0a4fa84d989dd7e315f29556f952ce48b71b328f8ebf5ccf",
+        "layout": {
+          "row": [
+            203,
+            1237,
+            832,
+            -5,
+            62,
+            17
+          ]
+        },
+        "webpSha256": "734227df465ac9e0cf7653bc2347bbec6bb3ea758adfe38d045aec03c6e59d9d"
+      },
+      "zimo": {
+        "sha256": "e877456fb8df97ff6e5d1ca09b7cdcac3911c5b755dd22a4115848d601ec5836",
+        "layout": {
+          "faces": [
+            [
+              357,
+              778,
+              392,
+              778,
+              392,
+              823,
+              357,
+              827
+            ]
+          ],
+          "row": [
+            230,
+            1310,
+            790,
+            0,
+            57,
+            0
+          ]
+        },
+        "webpSha256": "e4d39f6b1d7f1945082a61cae77773e3f50315e1acf97efceb4173202f05910c"
+      }
+    },
+    "claude": {
+      "draw": {
+        "sha256": "38d49623c57f694daa1cb576eb04eec672ebe8a8c57d1ac514c831c478648c67",
+        "layout": {
+          "faces": [
+            [
+              720,
+              718,
+              753,
+              720,
+              745,
+              768,
+              712,
+              767
+            ]
+          ],
+          "originalBack": true
+        },
+        "webpSha256": "e8ac3d23928a810f27856994cfa5436d0f2df0c023a9f75d9b34d8126a509c36"
+      },
+      "discard": {
+        "sha256": "dec899d44042b600fb0871bf74c37856017384b45fdd484266d268fe58a98d9b",
+        "layout": {
+          "faces": [
+            [
+              670,
+              1327,
+              730,
+              1325,
+              743,
+              1400,
+              680,
+              1403
+            ]
+          ]
+        },
+        "webpSha256": "71a855e1f39bd55c3ba2dc67fc9c0d5e5b6353a0063aae722065f5301d36bd08"
+      },
+      "peng": {
+        "sha256": "3f8fe10aa690d79d7dd8dc4201f42540485259eca4496418e197157906c27837",
+        "layout": {
+          "faces": [
+            [
+              512,
+              1277,
+              585,
+              1273,
+              582,
+              1352,
+              503,
+              1353
+            ],
+            [
+              595,
+              1273,
+              668,
+              1273,
+              672,
+              1353,
+              592,
+              1352
+            ],
+            [
+              678,
+              1273,
+              752,
+              1275,
+              758,
+              1352,
+              680,
+              1352
+            ]
+          ]
+        },
+        "webpSha256": "9b288ecf1235e0d03e9a74917dc66ed7ee1e781f7c4abe0ba38cb256020efb2c"
+      },
+      "gang": {
+        "sha256": "9120e8daba61e54844b7ce4c237bee6158ecf939c929dc23aee2bc74eb32b281",
+        "layout": {
+          "faces": [
+            [
+              398,
+              1282,
+              470,
+              1282,
+              473,
+              1350,
+              395,
+              1350
+            ],
+            [
+              482,
+              1282,
+              557,
+              1282,
+              558,
+              1350,
+              480,
+              1350
+            ],
+            [
+              567,
+              1282,
+              640,
+              1282,
+              647,
+              1350,
+              563,
+              1350
+            ],
+            [
+              667,
+              1243,
+              718,
+              1248,
+              715,
+              1318,
+              650,
+              1312
+            ]
+          ]
+        },
+        "webpSha256": "dc4eb4739691b8648e682dcf1e264ea53a23d22fb99d3fcdd09391a92dfbcbfc"
+      },
+      "hu": {
+        "sha256": "7f8fa959bb288ad7c07998b0314cb85e065ea82e9b29b78b5af7d85696ba790e",
+        "layout": {
+          "row": [
+            227,
+            1187,
+            797,
+            -2,
+            55,
+            0
+          ]
+        },
+        "webpSha256": "680320494a591cc868f85ccbf9011ba263074f1e92629c0895092da258674106"
+      },
+      "zimo": {
+        "sha256": "7aae564096d4aeb2a1f8ea00bd71eb3b75efd509b46a222db1ccbf09635bb62b",
+        "layout": {
+          "faces": [
+            [
+              343,
+              713,
+              387,
+              710,
+              390,
+              770,
+              345,
+              772
+            ]
+          ],
+          "row": [
+            290,
+            1323,
+            748,
+            0,
+            53,
+            0
+          ]
+        },
+        "webpSha256": "62f9713293c161033f35f34de24a7575ec4357b720343505647fabe7a1300504"
+      }
+    },
+    "gemini": {
+      "draw": {
+        "sha256": "454dd4310628d26052358a630d570d53c06027aecf0c85f40d3993684b36468d",
+        "layout": {
+          "faces": [
+            [
+              435,
+              788,
+              458,
+              785,
+              460,
+              823,
+              433,
+              820
+            ]
+          ],
+          "originalBack": true
+        },
+        "webpSha256": "e53696d941e270135d441d7c2b4bae860921084263ef99c5419ff898fe52a7b5"
+      },
+      "discard": {
+        "sha256": "421de1684ac88428a13852be334e814e7528289806693d450e48724e36708531",
+        "layout": {
+          "faces": [
+            [
+              590,
+              1352,
+              652,
+              1353,
+              645,
+              1412,
+              577,
+              1412
+            ]
+          ]
+        },
+        "webpSha256": "aa06bc7c6db7b7118af245e61076bb35b5b38ea7ce0b6acf04d2127326a781bf"
+      },
+      "peng": {
+        "sha256": "0e0e8ea15a7a8972143917c483f0d288849f3c9340a5a783b3339ef694f062fe",
+        "layout": {
+          "faces": [
+            [
+              407,
+              1218,
+              463,
+              1218,
+              465,
+              1277,
+              402,
+              1278
+            ],
+            [
+              477,
+              1218,
+              538,
+              1218,
+              540,
+              1277,
+              475,
+              1278
+            ],
+            [
+              552,
+              1218,
+              610,
+              1218,
+              618,
+              1278,
+              552,
+              1278
+            ]
+          ]
+        },
+        "webpSha256": "ada5fb5ea61d7b9722f28fe90f5b19d885a8c24e9a89c1298fea1faf3de043ae"
+      },
+      "gang": {
+        "sha256": "3113b5502a9c021c8d461d564bf911d7a5a4049d1e9e3962b82f5a3c542e382e",
+        "layout": {
+          "faces": [
+            [
+              353,
+              1223,
+              420,
+              1223,
+              417,
+              1280,
+              350,
+              1282
+            ],
+            [
+              428,
+              1223,
+              497,
+              1223,
+              495,
+              1282,
+              425,
+              1282
+            ],
+            [
+              505,
+              1223,
+              573,
+              1223,
+              577,
+              1282,
+              503,
+              1283
+            ],
+            [
+              605,
+              1178,
+              655,
+              1188,
+              645,
+              1250,
+              588,
+              1237
+            ]
+          ]
+        },
+        "webpSha256": "c0551a994b94364bd0677484980d5d1da85744da6190992151e4fa245d0444e0"
+      },
+      "hu": {
+        "sha256": "42b150ae1e5ec18ec969e1cfb57cf658f6708b8f0fa22bf368b2c810991c258d",
+        "layout": {
+          "row": [
+            210,
+            1215,
+            838,
+            0,
+            55,
+            0
+          ]
+        },
+        "webpSha256": "cbc9f8df4de0710c72866e0c536b7800472c5d0cf5241a27685627a16d9f8180"
+      },
+      "zimo": {
+        "sha256": "b28177a615237e8d2883326ee44bcc4e602b11ca91c7a8ad3fe830f59b0fd0e1",
+        "layout": {
+          "faces": [
+            [
+              732,
+              697,
+              768,
+              703,
+              758,
+              760,
+              723,
+              752
+            ]
+          ],
+          "row": [
+            348,
+            1232,
+            758,
+            2,
+            57,
+            0
+          ]
+        },
+        "webpSha256": "190a117915a49db2633fe9d27d7997e82ebd9dff54a3074ba72108d2bae5e2cc"
+      }
+    },
+    "grok": {
+      "draw": {
+        "sha256": "407772a337666aa57006638368df014be61ee18d4c416962b546afe365642eba",
+        "layout": {
+          "faces": [
+            [
+              357,
+              755,
+              378,
+              750,
+              382,
+              788,
+              357,
+              792
+            ]
+          ],
+          "originalBack": true
+        },
+        "webpSha256": "7208c240c9788c5e56b24113f6cc3313025c350eb08350b3bf8284376c0ea0a8"
+      },
+      "discard": {
+        "sha256": "9dbf7c2401ab1336690b66cabc0a4de6689efaf58c25558a21bfe78461daaadd",
+        "layout": {
+          "faces": [
+            [
+              683,
+              1287,
+              762,
+              1288,
+              747,
+              1373,
+              663,
+              1362
+            ]
+          ]
+        },
+        "webpSha256": "21c1b8151f95b7073f67e2c762fce99c7a890ed1d43b1405dc2ab020872e6fa7"
+      },
+      "peng": {
+        "sha256": "bfca10925374da76acb60454b463af92c6cb71d71156713e1e4bbc7e5a7a4aaf",
+        "layout": {
+          "faces": [
+            [
+              392,
+              1147,
+              453,
+              1147,
+              452,
+              1223,
+              385,
+              1223
+            ],
+            [
+              462,
+              1145,
+              527,
+              1147,
+              527,
+              1225,
+              462,
+              1225
+            ],
+            [
+              535,
+              1145,
+              598,
+              1147,
+              605,
+              1225,
+              537,
+              1225
+            ]
+          ]
+        },
+        "webpSha256": "70167fd8e029bfdcf5977a81814ef1091f99bda825414a8d7925ad873ea56ee2"
+      },
+      "gang": {
+        "sha256": "3d10a2df2a8083cfc8779c49caa295c9cdace0fccd4a07182530f3c6d23ab5c3",
+        "layout": {
+          "faces": [
+            [
+              422,
+              1200,
+              477,
+              1200,
+              475,
+              1252,
+              418,
+              1252
+            ],
+            [
+              483,
+              1200,
+              540,
+              1200,
+              540,
+              1253,
+              482,
+              1253
+            ],
+            [
+              547,
+              1200,
+              603,
+              1200,
+              607,
+              1253,
+              545,
+              1253
+            ],
+            [
+              640,
+              1137,
+              687,
+              1140,
+              683,
+              1197,
+              633,
+              1193
+            ]
+          ]
+        },
+        "webpSha256": "40748eecbee46fbf8fb2233394eb9476446a8f5c74786fda3891f836c79dce60"
+      },
+      "hu": {
+        "sha256": "aeb9c7e1824fd65fb6cb632a19121936fa597a4743a104d282c9853692408d3d",
+        "layout": {
+          "row": [
+            200,
+            1137,
+            840,
+            -2,
+            55,
+            0
+          ]
+        },
+        "webpSha256": "b61b4efa1e99cdf6c6fba7e0b91257528c9515e52b81f784dc1ddbe12148c31b"
+      },
+      "zimo": {
+        "sha256": "b50f670fa7ff97c9c4cf3c095d606073124751e8673daa0b3a8d6049fac531b4",
+        "layout": {
+          "faces": [
+            [
+              262,
+              667,
+              308,
+              665,
+              313,
+              732,
+              265,
+              735
+            ]
+          ],
+          "row": [
+            318,
+            1180,
+            680,
+            0,
+            55,
+            0
+          ]
+        },
+        "webpSha256": "54b99ad0144984bab907a5efaf6c2f5368ac5244826f02f2d43127c4af79945f"
+      }
+    },
+    "deepseek": {
+      "draw": {
+        "sha256": "1fa115ca59bb49211e70f7911bc846dd05df9da287f45e90e39881ea9e1ddb8e",
+        "layout": {
+          "faces": [
+            [
+              652,
+              775,
+              685,
+              777,
+              680,
+              827,
+              645,
+              823
+            ]
+          ],
+          "originalBack": true
+        },
+        "webpSha256": "31924af35b5ca182a8f9d85b0d172cb1ccd75ddab9a568beef17d3a44be90624"
+      },
+      "discard": {
+        "sha256": "3afd264df8822a5decf968a0ef142574db75cdc024ae6c5c9ddaa0bf0cc9063f",
+        "layout": {
+          "faces": [
+            [
+              492,
+              1312,
+              542,
+              1305,
+              560,
+              1357,
+              507,
+              1363
+            ]
+          ]
+        },
+        "webpSha256": "c9a6f9482f54de6fddc4450fcfd2e4c595d9d18f88b29238dad841e318d9669d"
+      },
+      "peng": {
+        "sha256": "67b4df460d771e0fca9c9b9d779cd771f0fe6697405e2b272e677a9d485826a3",
+        "layout": {
+          "faces": [
+            [
+              447,
+              1160,
+              503,
+              1160,
+              503,
+              1237,
+              442,
+              1237
+            ],
+            [
+              518,
+              1160,
+              575,
+              1160,
+              578,
+              1238,
+              517,
+              1238
+            ],
+            [
+              588,
+              1160,
+              647,
+              1160,
+              652,
+              1238,
+              588,
+              1238
+            ]
+          ]
+        },
+        "webpSha256": "94b3310037125580f1bf1e5dccfe658fb8e20fe4593e6902105eedbed5fdb416"
+      },
+      "gang": {
+        "sha256": "84f8a25d8d2c58e538b3daa23ae734da0fd301f81a552f3fb4aa1bfca57d1081",
+        "layout": {
+          "faces": [
+            [
+              452,
+              1263,
+              510,
+              1263,
+              512,
+              1327,
+              447,
+              1327
+            ],
+            [
+              520,
+              1263,
+              580,
+              1263,
+              583,
+              1327,
+              518,
+              1327
+            ],
+            [
+              590,
+              1263,
+              650,
+              1263,
+              657,
+              1327,
+              588,
+              1327
+            ],
+            [
+              672,
+              1188,
+              722,
+              1198,
+              708,
+              1257,
+              658,
+              1248
+            ]
+          ]
+        },
+        "webpSha256": "abd9a64801bf9028dcf72351ff7475187af12b7794227d0cfa8704379feca0a7"
+      },
+      "hu": {
+        "sha256": "c15820ae7f2edb1401e132aad23e9e51e414ccb39f98d8f0a836b4eb1c265069",
+        "layout": {
+          "row": [
+            203,
+            1212,
+            843,
+            -5,
+            63,
+            22
+          ]
+        },
+        "webpSha256": "e51074b45c3ec4b784339bf09e4dedf0a3626263e9b72b5368b78ccd1164be03"
+      },
+      "zimo": {
+        "sha256": "5085fb5d10acd2f70b8cbe24d39e93b41bd39a371c09420d5821f69b2dad1e18",
+        "layout": {
+          "faces": [
+            [
+              382,
+              800,
+              417,
+              795,
+              423,
+              847,
+              388,
+              853
+            ]
+          ],
+          "row": [
+            397,
+            1202,
+            695,
+            -12,
+            57,
+            0
+          ]
+        },
+        "webpSha256": "703cc107f198c82ddb60aee8a43c77d2e26cbc8ba274127ad5be394aad80a60e"
+      }
+    },
+    "qwen": {
+      "draw": {
+        "sha256": "8323fe9c68896e589be31b58426db600220d9325f0783d22458279f00fb0c3bb",
+        "layout": {
+          "faces": [
+            [
+              685,
+              780,
+              708,
+              777,
+              713,
+              818,
+              687,
+              822
+            ]
+          ],
+          "originalBack": true
+        },
+        "webpSha256": "b2eafab90c26a88311b4480ba8d5d971185696ead2bbfa8e0a2ef0fb70a0f31a"
+      },
+      "discard": {
+        "sha256": "64e2356a8b8cfb87809eaf9125ee07a8c6938cd29d19c8585928f8d61b6f0795",
+        "layout": {
+          "faces": [
+            [
+              438,
+              1263,
+              497,
+              1257,
+              512,
+              1328,
+              450,
+              1335
+            ]
+          ]
+        },
+        "webpSha256": "cf0646300e5b13a4f40d361d61c4e5a609ae909a41e8280651b5db0c5b425ea2"
+      },
+      "peng": {
+        "sha256": "d38455fde4f5975ec5c171238f48968e562c937ace21c48e67c140067d05a499",
+        "layout": {
+          "faces": [
+            [
+              345,
+              1207,
+              418,
+              1207,
+              420,
+              1303,
+              342,
+              1303
+            ],
+            [
+              447,
+              1207,
+              522,
+              1207,
+              522,
+              1303,
+              443,
+              1303
+            ],
+            [
+              550,
+              1207,
+              622,
+              1207,
+              623,
+              1305,
+              547,
+              1305
+            ]
+          ]
+        },
+        "webpSha256": "66deaed39bc3b4ca885d64b62b2a75e1de259615eb0d0734e96956fb0ece813d"
+      },
+      "gang": {
+        "sha256": "f5fa16d35872e8c90b549eb972b3b6f1954ff7a2cec926ebe2f909fc73b8e429",
+        "layout": {
+          "faces": [
+            [
+              412,
+              1248,
+              473,
+              1248,
+              473,
+              1310,
+              405,
+              1310
+            ],
+            [
+              482,
+              1248,
+              547,
+              1248,
+              547,
+              1310,
+              480,
+              1310
+            ],
+            [
+              552,
+              1248,
+              615,
+              1248,
+              618,
+              1312,
+              550,
+              1312
+            ],
+            [
+              638,
+              1192,
+              692,
+              1197,
+              677,
+              1262,
+              623,
+              1253
+            ]
+          ]
+        },
+        "webpSha256": "effa5014f99dc91aba6fa89869420a3d9d670289a3a46113bed7ab64742fdcd8"
+      },
+      "hu": {
+        "sha256": "e356617036c4f88c49572664f038eb0908b0e16f11b3bea4a91e8f454102924f",
+        "layout": {
+          "row": [
+            203,
+            1163,
+            840,
+            -17,
+            53,
+            0
+          ]
+        },
+        "webpSha256": "8af548d18f87924a10c58fb97a65833b147ade2fef69155ff535569b1d365122"
+      },
+      "zimo": {
+        "sha256": "2fed793527bbcb85558ec8d0099b0ff08a8045a16813cc0e3e8e570bde10e2ae",
+        "layout": {
+          "faces": [
+            [
+              338,
+              775,
+              390,
+              773,
+              387,
+              852,
+              333,
+              852
+            ]
+          ],
+          "row": [
+            267,
+            1322,
+            738,
+            0,
+            53,
+            0
+          ]
+        },
+        "webpSha256": "cd4b5445d59db9b7895175275487b79615591dceef1e975814d03a7e3b2a974e"
+      }
+    },
+    "glm": {
+      "draw": {
+        "sha256": "b8ea0a84aa29cddf500d275c3a6403a484477d46e049e2eefffbcb2bd4236873",
+        "layout": {
+          "faces": [
+            [
+              428,
+              802,
+              460,
+              795,
+              467,
+              838,
+              432,
+              845
+            ]
+          ],
+          "originalBack": true
+        },
+        "webpSha256": "de23c53ed6d2025be4732914eda453e7a29387d7a1e52533add8850b4f80a57b"
+      },
+      "discard": {
+        "sha256": "96a72c29e77609ab2e8ad5c142a3d7ed5c37db3221442960bfbb14c6bc1ddf81",
+        "layout": {
+          "faces": [
+            [
+              550,
+              1293,
+              598,
+              1298,
+              577,
+              1358,
+              527,
+              1348
+            ]
+          ]
+        },
+        "webpSha256": "2d2dfd35359625cc95070342f0819b8ebee0c86cfb830bcb48ab64bc1b0c25de"
+      },
+      "peng": {
+        "sha256": "dc2f98131f96c253b393e42c1fcf5f98f52cc4ad527026e209e876d9222d24a7",
+        "layout": {
+          "faces": [
+            [
+              385,
+              1222,
+              448,
+              1222,
+              447,
+              1303,
+              383,
+              1303
+            ],
+            [
+              468,
+              1222,
+              530,
+              1222,
+              532,
+              1303,
+              468,
+              1305
+            ],
+            [
+              552,
+              1222,
+              615,
+              1222,
+              615,
+              1303,
+              550,
+              1303
+            ]
+          ]
+        },
+        "webpSha256": "18b30604bc9c63779226239ecb373810b6328c53761e67a362d107ab130dd306"
+      },
+      "gang": {
+        "sha256": "e5e62b9612031c88be3e1b9394d57fb80c2656f303b2fb5aaac9e577a9251072",
+        "layout": {
+          "faces": [
+            [
+              380,
+              1217,
+              442,
+              1217,
+              438,
+              1277,
+              372,
+              1277
+            ],
+            [
+              450,
+              1217,
+              508,
+              1215,
+              510,
+              1277,
+              447,
+              1278
+            ],
+            [
+              518,
+              1217,
+              577,
+              1217,
+              582,
+              1277,
+              517,
+              1278
+            ],
+            [
+              605,
+              1070,
+              648,
+              1070,
+              638,
+              1123,
+              590,
+              1120
+            ]
+          ]
+        },
+        "webpSha256": "61d75b0e39d079b7e01d034678fd0836c955f3fd31a46e81e7e1bb2b7a05a35b"
+      },
+      "hu": {
+        "sha256": "48101e240107bdc5d50bb2e7f44ab7f8bd2499e3dea7527db6a123ebf31151e7",
+        "layout": {
+          "row": [
+            242,
+            1140,
+            790,
+            0,
+            57,
+            0
+          ]
+        },
+        "webpSha256": "b4f1893578c2c25f4445c4c5f19815acf0d06ad7b2a7d39b8ca0a99f9a013f41"
+      },
+      "zimo": {
+        "sha256": "e92e0f218059faa5f865d413ff0c9149b8277c2d53bad6949ff30b0b29d64ffa",
+        "layout": {
+          "faces": [
+            [
+              367,
+              725,
+              407,
+              722,
+              413,
+              780,
+              373,
+              785
+            ]
+          ],
+          "row": [
+            248,
+            1297,
+            752,
+            0,
+            57,
+            0
+          ]
+        },
+        "webpSha256": "76f0a9269c15665e30df6d0a23db10c9e7f97aa0f05bceef42c92fde5116d3c8"
+      }
+    },
+    "kimi": {
+      "draw": {
+        "sha256": "ed08bf61e1749cf1ab275cfb8fc7fd9c3404b1dc0621a23a247000b6f7a11ca0",
+        "layout": {
+          "faces": [
+            [
+              663,
+              788,
+              693,
+              792,
+              685,
+              835,
+              658,
+              832
+            ]
+          ],
+          "originalBack": true
+        },
+        "webpSha256": "68dc17494fe8066cc87dd0eaadceb90f826d15f0d810b892412cf39e39865cfe"
+      },
+      "discard": {
+        "sha256": "d9210de86485aedc6954ae867b8c566538f26c91c085d2fc5a9d9fbd6989c527",
+        "layout": {
+          "faces": [
+            [
+              433,
+              1312,
+              497,
+              1305,
+              503,
+              1383,
+              430,
+              1385
+            ]
+          ]
+        },
+        "webpSha256": "a73f863d2e25f0b1179727a0976d83dca441c79803b88850d88422fdeba6f293"
+      },
+      "peng": {
+        "sha256": "0f34b93b6335a386e16800c12a3d4743e100842d4bc64d6351d32f7d4c3d4698",
+        "layout": {
+          "faces": [
+            [
+              377,
+              1253,
+              450,
+              1253,
+              455,
+              1353,
+              363,
+              1353
+            ],
+            [
+              465,
+              1253,
+              547,
+              1253,
+              552,
+              1352,
+              460,
+              1353
+            ],
+            [
+              560,
+              1253,
+              635,
+              1253,
+              647,
+              1353,
+              558,
+              1353
+            ]
+          ]
+        },
+        "webpSha256": "85238d74c2909d6c397bbf549fc69ebd3816568f3bd091e85aed8fc94508f81e"
+      },
+      "gang": {
+        "sha256": "fea5c8dfbaccee490809ee2f1ed01c920a2bce9b0a97a3fe2adbe3fe00a26033",
+        "layout": {
+          "faces": [
+            [
+              380,
+              1277,
+              440,
+              1277,
+              440,
+              1338,
+              377,
+              1338
+            ],
+            [
+              448,
+              1277,
+              505,
+              1277,
+              510,
+              1338,
+              447,
+              1338
+            ],
+            [
+              517,
+              1277,
+              572,
+              1277,
+              575,
+              1338,
+              513,
+              1338
+            ],
+            [
+              585,
+              1187,
+              638,
+              1195,
+              623,
+              1255,
+              572,
+              1248
+            ]
+          ]
+        },
+        "webpSha256": "0dffe525b24bf8cb5b4cfceb2cb9e34b298e62131b8115ec9c0fede924242a9d"
+      },
+      "hu": {
+        "sha256": "adef39b0829e6f6f0eda65e5ecd05944af334ed7521c1007351e18f579c5c799",
+        "layout": {
+          "row": [
+            190,
+            1215,
+            850,
+            -2,
+            60,
+            15
+          ]
+        },
+        "webpSha256": "259403ea4a184687fbb3456cfdf26f43a30f25666e1d7f465d73300013a26e79"
+      },
+      "zimo": {
+        "sha256": "2e416c86160dbc3ac71991c2cdfd7ba5b355953262018aa7e3ccb127676f7ede",
+        "layout": {
+          "faces": [
+            [
+              355,
+              783,
+              393,
+              773,
+              412,
+              837,
+              372,
+              845
+            ]
+          ],
+          "row": [
+            270,
+            1313,
+            737,
+            0,
+            58,
+            0
+          ]
+        },
+        "webpSha256": "5a1dfe9a93778033fae1952579d6d6a163022163f7a13743efb85a693fa698c3"
+      }
+    },
+    "doubao": {
+      "draw": {
+        "layout": {
+          "faces": [
+            [
+              408,
+              840,
+              443,
+              840,
+              443,
+              893,
+              408,
+              893
+            ]
+          ],
+          "originalBack": true
+        },
+        "webpSha256": "77d1cb78519b4cef65f484cc36644d44f2ef8dcecf72a91b6ca12a223c3632dc"
+      },
+      "discard": {
+        "layout": {
+          "faces": [
+            [
+              363,
+              1349,
+              424,
+              1348,
+              424,
+              1415,
+              363,
+              1415
+            ]
+          ]
+        },
+        "webpSha256": "70ffc97f2f4fead405c9dffa1689cc3dd5daa5f432d590c79dd64ca3deb0ee3d"
+      },
+      "peng": {
+        "layout": {
+          "faces": [
+            [
+              371,
+              1284,
+              451,
+              1284,
+              451,
+              1356,
+              369,
+              1356
+            ],
+            [
+              469,
+              1284,
+              550,
+              1284,
+              550,
+              1356,
+              469,
+              1356
+            ],
+            [
+              568,
+              1284,
+              648,
+              1284,
+              650,
+              1356,
+              568,
+              1356
+            ]
+          ]
+        },
+        "webpSha256": "38c10d6c33eab795c3fa59fb9ad25dda457277aff1977738a4b908844948f3b9"
+      },
+      "gang": {
+        "layout": {
+          "faces": [
+            [
+              350,
+              1319,
+              419,
+              1319,
+              419,
+              1389,
+              347,
+              1389
+            ],
+            [
+              427,
+              1319,
+              496,
+              1319,
+              496,
+              1389,
+              426,
+              1389
+            ],
+            [
+              505,
+              1319,
+              575,
+              1319,
+              575,
+              1389,
+              505,
+              1389
+            ],
+            [
+              586,
+              1310,
+              654,
+              1303,
+              659,
+              1375,
+              590,
+              1381
+            ]
+          ]
+        },
+        "webpSha256": "06ab393e4877d6d98f3414a03c08934bc083b4853cf1087feed9308f623fd01f"
+      },
+      "hu": {
+        "layout": {
+          "row": [
+            286,
+            1334,
+            747,
+            0,
+            54,
+            0
+          ]
+        },
+        "webpSha256": "88e5b51113d94c7e834a098304390e8efcad70d79ee42c5945f7590fba2f5525"
+      },
+      "zimo": {
+        "layout": {
+          "faces": [
+            [
+              380,
+              734,
+              413,
+              733,
+              414,
+              787,
+              381,
+              787
+            ]
+          ],
+          "row": [
+            285,
+            1382,
+            747,
+            0,
+            47,
+            2
+          ]
+        },
+        "webpSha256": "47c05c4b71c95e2de26851a10cea70276c589b83a612560cdba85554c96ded0a"
+      }
+    }
+  }
+}

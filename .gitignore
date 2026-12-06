@@ -1,0 +1,14 @@
+# 对手名册和 API Key：第一次启动时自动生成，千万别提交
+config.json
+.env
+
+# 角色图片和角色资料（多半是别人的作品或二创，只留在自己电脑上）
+# 只保留 web/assets/characters/README.md 这份规格说明
+web/assets/characters/*/
+
+# 运行时产生的杂物
+__pycache__/
+*.pyc
+*.log
+.DS_Store
+Thumbs.db
