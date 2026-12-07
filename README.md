@@ -165,7 +165,7 @@ Open this folder with Codex or Claude Code and just describe what you want, e.g.
 
 - Created by [@farshore9876](https://github.com/farshore9876).
 - Code written with **Claude** (Anthropic).
-- Character art redrawn with **GPT** and organized with **Codex** (OpenAI), based on the original designs credited in [`web/assets/characters/README.md`](web/assets/characters/README.md).
+- Character art redrawn with **ChatGPT** and organized with **Codex** (OpenAI), based on the original designs credited in [`web/assets/characters/README.md`](web/assets/characters/README.md).
 
 ---
 
@@ -324,4 +324,4 @@ Open this folder with Codex or Claude Code and just describe what you want, e.g.
 
 - 作者：[@farshore9876](https://github.com/farshore9876)
 - 代码：和 **Claude**（Anthropic）一起写的
-- 角色图：用 **GPT** 照原作改绘、**Codex** 整理（OpenAI），原作者和授权写在 [`web/assets/characters/README.md`](web/assets/characters/README.md)
+- 角色图：用 **ChatGPT** 照原作改绘、**Codex** 整理（OpenAI），原作者和授权写在 [`web/assets/characters/README.md`](web/assets/characters/README.md)
