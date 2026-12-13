@@ -134,7 +134,7 @@ const MJ = (() => {
       const p = g.players[seat];
       if (ctx.canHu) return { type: 'hu' };
       const k = p.melds.length;
-      const base = bestDiscard(p.hand, k, g.visible());
+      const base = bestDiscard(p.hand, k, g.visible(seat));
       for (const t of ctx.angang) { const h = removeN(p.hand, t, 4); if (shanten(counts(h), k + 1) <= base.s) return { type: 'angang', tile: t }; }
       for (const t of ctx.bugang) { const h = removeN(p.hand, t, 1); if (shanten(counts(h), k) <= base.s) return { type: 'bugang', tile: t }; }
       return { type: 'discard', tile: base.tile };
@@ -151,7 +151,7 @@ const MJ = (() => {
       }
       return { type: 'pass' };
     },
-    hint(g, seat) { const p = g.players[seat]; return bestDiscard(p.hand, p.melds.length, g.visible()).tile; }
+    hint(g, seat) { const p = g.players[seat]; return bestDiscard(p.hand, p.melds.length, g.visible(seat)).tile; }
   };
 
   // ===== 内置程序的性格和难度 =====
@@ -198,8 +198,9 @@ const MJ = (() => {
     if (q.river.some(e => e.t === t)) d *= 0.4;
     // 亮了两组以上而且都是同一门：多半在做清一色 / 字一色
     if (q.melds.length >= 2) {
-      const suits = new Set(q.melds.map(m => m.tile < 27 ? (m.tile / 9) | 0 : 3));
-      if (suits.size === 1) { const s = [...suits][0], ts = t < 27 ? (t / 9) | 0 : 3; d *= ts === s ? 1.4 : 0.5; }
+      const exposed = q.melds.filter(m => !m.hidden);
+      const suits = new Set(exposed.map(m => m.tile < 27 ? (m.tile / 9) | 0 : 3));
+      if (exposed.length >= 2 && suits.size === 1) { const s = [...suits][0], ts = t < 27 ? (t / 9) | 0 : 3; d *= ts === s ? 1.4 : 0.5; }
     }
     return Math.min(1, d);
   }
@@ -247,7 +248,7 @@ const MJ = (() => {
           return { type: 'angang', tile: t, why: plain.type === 'angang' ? '' : `暗杠 ${tName(t)} 马上收 6 分，比慢一步划算` };
         }
         if (ctx.bugang.length) return { type: 'bugang', tile: ctx.bugang[0], why: '' };
-        const vis = g.visible(), c = counts(p.hand), seen = new Int8Array(34);
+        const vis = g.visible(seat), c = counts(p.hand), seen = new Int8Array(34);
         for (let x = 0; x < 34; x++) seen[x] = vis[x] + c[x];
         const rows = discardTable(p.hand, k, vis), tb = readTable(g, seat);
         const minS = Math.min(...rows.map(r => r.s));
@@ -328,7 +329,7 @@ const MJ = (() => {
       const p = g.players[seat];
       const outBy = t => othersOf(seat).some(o => g.players[o].river.some(e => e.t === t));
       const rank = t => outBy(t) ? 0 : t >= 27 ? 1 : (t % 9 === 0 || t % 9 === 8) ? 2 : 3;
-      const rows = discardTable(p.hand, p.melds.length, g.visible());
+      const rows = discardTable(p.hand, p.melds.length, g.visible(seat));
       const minS = Math.min(...rows.map(r => r.s)), eff = r => r.uke * 10 + r.lone;
       const keep = minS === 0 ? rows.filter(r => r.s === 0 && rank(r.tile) <= 1) : [];
       const best = (keep.length ? keep : rows).reduce((a, b) => {
@@ -430,7 +431,7 @@ const MJ = (() => {
       decideTurn(g, seat, ctx) {
         const d = base.decideTurn(g, seat, ctx);
         if (d.type !== 'discard' || d.fold) return d;
-        const p = g.players[seat], k = p.melds.length, rows = discardTable(p.hand, k, g.visible());
+        const p = g.players[seat], k = p.melds.length, rows = discardTable(p.hand, k, g.visible(seat));
         const minS = Math.min(...rows.map(r => r.s)), eff = r => r.uke * 10 + r.lone;
         if (P.breakThin && minS === 0) {   // 一般：听的牌只剩 ≤4 张，嫌少，拆了找更好的
           const ready = rows.filter(r => r.s === 0), top = ready.reduce((a, b) => eff(b) > eff(a) ? b : a);
@@ -487,7 +488,7 @@ const MJ = (() => {
   const flushState = p => { let v = FLUSH_STATE.get(p); if (!v) { v = { on: false, S: -1, n: 0, told: false, gaveUp: false }; FLUSH_STATE.set(p, v); } return v; };
   // 往 S 门清一色打：清一色向听最小 → 清一色进张最多 → 先打别的门 → 平胡牌效
   function flushDiscard(g, seat, S) {
-    const p = g.players[seat], k = p.melds.length, c = counts(p.hand), vis = g.visible();
+    const p = g.players[seat], k = p.melds.length, c = counts(p.hand), vis = g.visible(seat);
     const rows = discardTable(p.hand, k, vis), eff = r => r.uke * 10 + r.lone;
     for (const r of rows) {
       c[r.tile]--;
@@ -586,7 +587,7 @@ const MJ = (() => {
   const pairCount = (c, k) => { let n = k; for (let i = 0; i < 34; i++) if (c[i] >= 2) n++; return n; };   // 对子 + 刻子 + 副露
   // 往碰碰胡打：碰碰胡向听小 → 碰碰胡进张多 → 先打单张 → 平胡牌效
   function pungDiscard(g, seat) {
-    const p = g.players[seat], k = p.melds.length, c = counts(p.hand), vis = g.visible();
+    const p = g.players[seat], k = p.melds.length, c = counts(p.hand), vis = g.visible(seat);
     const rows = discardTable(p.hand, k, vis), eff = r => r.uke * 10 + r.lone;
     for (const r of rows) {
       c[r.tile]--;
@@ -677,7 +678,7 @@ const MJ = (() => {
   const pairs7 = c => { let n = 0; for (let i = 0; i < 34; i++) n += c[i] >> 1; return n; };   // 四张一样算两对（豪华七对）
   // 往七对打：七对向听小 →（高手：有人像快听牌时）放炮危险小 → 剩下的单张还能凑成对的张数多（先打别人打过、剩得少的单张）→ 平胡牌效
   function pairsDiscard(g, seat, safe) {
-    const p = g.players[seat], c = counts(p.hand), vis = g.visible();
+    const p = g.players[seat], c = counts(p.hand), vis = g.visible(seat);
     const rt = safe ? readTable(g, seat) : null, seen = new Int8Array(34);
     if (rt) for (let x = 0; x < 34; x++) seen[x] = vis[x] + c[x];
     const rows = discardTable(p.hand, 0, vis), eff = r => r.uke * 10 + r.lone;
@@ -779,7 +780,7 @@ const MJ = (() => {
       const d = BOT.decideTurn(g, seat, ctx);
       if (d.type !== 'discard') return dice(g, seat, 7) < 0.5 ? d : { type: 'discard', tile: BOT.hint(g, seat) };   // 杠不杠随缘
       if (dice(g, seat, 1) >= 0.2) return d;
-      const p = g.players[seat], rows = discardTable(p.hand, p.melds.length, g.visible()), minS = Math.min(...rows.map(r => r.s));
+      const p = g.players[seat], rows = discardTable(p.hand, p.melds.length, g.visible(seat)), minS = Math.min(...rows.map(r => r.s));
       const alt = rows.filter(r => r.s <= minS && r.tile !== d.tile);
       if (!alt.length) return d;
       const r = alt[Math.floor(dice(g, seat, 2) * alt.length)], st = buddhaState(p);
@@ -795,7 +796,7 @@ const MJ = (() => {
     decideTurn(g, seat, ctx) {
       const d = STEADY_EXPERT.decideTurn(g, seat, ctx);
       if (d.type !== 'discard' || d.fold || d.why || dice(g, seat, 5) >= 0.2) return d;
-      const p = g.players[seat], rows = discardTable(p.hand, p.melds.length, g.visible()), eff = r => r.uke * 10 + r.lone;
+      const p = g.players[seat], rows = discardTable(p.hand, p.melds.length, g.visible(seat)), eff = r => r.uke * 10 + r.lone;
       const me = rows.find(r => r.tile === d.tile); if (!me) return d;
       const alt = rows.filter(r => r.tile !== d.tile && r.s === me.s && eff(r) >= eff(me) * 0.85);
       if (!alt.length) return d;
@@ -876,6 +877,8 @@ const MJ = (() => {
   }
 
   // ===== 牌局 =====
+  // 重开时直接结束旧局的等待，不当成 AI 超时或犯规交给电脑代打。
+  class RoundAborted extends Error { constructor() { super('这局重开了'); this.name = 'RoundAborted'; } }
   class Game {
     constructor(agents, hooks = {}) {
       this.agents = agents; this.h = hooks;
@@ -885,11 +888,15 @@ const MJ = (() => {
     }
     emit(ev) { if (this.h.onEvent) this.h.onEvent(ev, this); }
     async pause(ms) { if (this.h.delay) await this.h.delay(ms); }
-    visible() {
+    // 牌河和公开副露所有人都能看见，暗杠只有本人能算进已知牌。
+    visible(seat) {
       const v = new Int8Array(34);
       for (const p of this.players) {
         for (const r of p.river) if (!r.taken) v[r.t]++;
-        for (const m of p.melds) for (const t of meldTiles(m)) v[t]++;
+        for (const m of p.melds) {
+          if (m.hidden && p !== this.players[seat]) continue;
+          v[m.tile] += m.type === 'gang' ? 4 : 3;
+        }
       }
       return v;
     }
@@ -913,7 +920,8 @@ const MJ = (() => {
     }
     async askTurn(seat, ctx) {
       let a = null;
-      try { a = await this.agents[seat].decideTurn(this, seat, ctx); } catch (e) { a = null; }
+      try { a = await this.agents[seat].decideTurn(this, seat, ctx); }
+      catch (e) { if (e instanceof RoundAborted) throw e; }
       const v = this.validTurn(a, seat, ctx);
       if (v) return v;
       const fb = BOT.decideTurn(this, seat, ctx);
@@ -922,9 +930,12 @@ const MJ = (() => {
     }
     async askReact(seat, t, opts, from) {
       let r = null;
-      try { r = await this.agents[seat].decideReact(this, seat, t, opts, from); } catch (e) { r = null; }
-      if (r && (r.type === 'pass' || opts[r.type])) return r;
-      return BOT.decideReact(this, seat, t, opts);
+      try { r = await this.agents[seat].decideReact(this, seat, t, opts, from); }
+      catch (e) { if (e instanceof RoundAborted) throw e; }
+      if (r && (r.type === 'pass' || opts[r.type] === true)) return r;
+      const fb = BOT.decideReact(this, seat, t, opts);
+      if (r && this.h.onInvalid) this.h.onInvalid(seat, r, fb);
+      return fb;
     }
     async playRound() {
       this.newRound();
@@ -1032,6 +1043,6 @@ const MJ = (() => {
     }
   }
 
-  return { SUITS, HONORS, CN, tName, parseTile, counts, removeN, shanten, isWin, fanOf, meldTiles, bestDiscard, BOT, LEVELS, STYLES, brain, makeExpert, currentStyle, threatOf, dangerOf, discardTable, Game };
+  return { SUITS, HONORS, CN, tName, parseTile, counts, removeN, shanten, isWin, fanOf, meldTiles, bestDiscard, BOT, LEVELS, STYLES, brain, makeExpert, currentStyle, threatOf, dangerOf, discardTable, Game, RoundAborted };
 })();
 if (typeof module !== 'undefined') module.exports = MJ;

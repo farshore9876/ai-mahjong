@@ -32,9 +32,11 @@ Play four-player Chinese mahjong (Tui Dao Hu rules) with three AIs — or sit ou
    - 「你的名字」 (Your name) at the top is what the AIs will call you; if left empty they call you 「玩家」 (Player).
    - The seat menu has two groups: 「接 API / 命令行」 (API / CLI) lists the AIs in your roster (the real models, which need a key or a subscription); 「内置程序」 (Built-in) bots play by themselves, free and offline.
    - No AI set up yet? Choose built-in bots for every seat and start playing.
-   - To restart mid-game, click 「↻ 重开」 (Restart) at the top right: replay this round (re-shuffle, scores kept) or change players.
+   - Click 「↻ 重开」 (Restart) to reshuffle or change players. Restarting with the same players restores the scores and dealer from the start of the round, including undoing any kong payments.
 
 On first launch the game creates `config.json` in its folder to store your opponent roster and API keys. **It is listed in `.gitignore` — never commit it or send it to anyone.**
+
+If the game cannot read this file, you can still play with built-in bots. Settings stay temporary until you fix the file and reload the page. Back up the file before editing it.
 
 ### Four ways to seat an AI
 
@@ -153,6 +155,8 @@ Each AI makes about 15–25 decisions per round, each with a game description of
 | `web/portrait-tiles.js` / `web/pose-layouts.json` | Draw real tiles onto character action images |
 | `web/assets/characters/` | Art for the nine characters; spec and credits in its README.md |
 | `tests/engine.test.js` | Rules engine tests: `node tests/engine.test.js` |
+| `tests/app.test.js` | Offline table and roster tests with Node.js 18+ (`node --test tests/app.test.js`) |
+| `tests/test_server.py` | Config and character file tests in a temporary directory (`python tests/test_server.py`) |
 | `提示词.md` | Prompts for drawing characters with GPT, and a starter prompt for Codex |
 | `AGENTS.md` | Project notes for coding AIs (Codex / Claude Code) |
 | `config.json` | Created on first launch; your roster and API keys (not in the repo, ignored by `.gitignore`) |
@@ -191,9 +195,11 @@ Open this folder with Codex or Claude Code and just describe what you want, e.g.
    - 最上面「你的名字」可以填一个称呼，AI 们聊天时会这样叫你；不填就叫「玩家」。
    - 座位下拉框分两组：「接 API / 命令行」是对手名册里的 AI（用模型本人，要 Key 或会员额度）；「内置程序」由电脑自己打，不花钱、不联网。
    - 还没准备好 AI 也能先玩：座位都选「内置程序」或「随机一个 AI 娘」。
-   - 打到一半想重来：点右上角的「↻ 重开」，可以「重开这一局」（重新洗牌，比分不变），也可以「换人再开」。
+   - 打到一半想重来，点右上角的「↻ 重开」。选「重开这一局」会重新洗牌，比分和庄家恢复到本局开始时，本局杠分也会撤销。选「换人再开」可以重新安排座位。
 
 第一次启动会在游戏文件夹里生成 `config.json`，存你的对手名册和 API Key。**它已经写在 `.gitignore` 里，别提交、别发给别人。**
+
+如果游戏读不到这个文件，你仍能用内置程序打牌，设置只在当前页面生效。请先备份原文件，按页面提示修复后再刷新。
 
 ### 让 AI 上桌的四种方式
 
@@ -312,6 +318,8 @@ Open this folder with Codex or Claude Code and just describe what you want, e.g.
 | `web/portrait-tiles.js` / `web/pose-layouts.json` | 在角色动作图上画出真实的牌 |
 | `web/assets/characters/` | 九个角色的图片，规格和署名见里面的 README.md |
 | `tests/engine.test.js` | 规则引擎测试：`node tests/engine.test.js` |
+| `tests/app.test.js` | 离线测试牌桌和名册，用 Node.js 18 或更高版本运行 `node --test tests/app.test.js` |
+| `tests/test_server.py` | 在临时目录测试配置和角色素材的保存，运行 `python tests/test_server.py` |
 | `提示词.md` | 让 GPT 画角色的提示词，和交给 Codex 继续做的开场白 |
 | `AGENTS.md` | 写给 Codex / Claude Code 看的项目说明 |
 | `config.json` | 第一次启动时自动生成，存对手名册和 API Key（不在仓库里，已被 `.gitignore` 忽略） |

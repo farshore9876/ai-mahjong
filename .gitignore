@@ -1,5 +1,7 @@
 # 对手名册和 API Key：第一次启动时自动生成，千万别提交
 config.json
+config.json.tmp
+config.json.*.tmp
 .env
 
 # 运行时产生的杂物

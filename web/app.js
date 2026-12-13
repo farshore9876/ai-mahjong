@@ -1,6 +1,6 @@
 // AI 麻将 · 本地版 —— 牌桌界面、对手名册、AI 座位
 {
-const { tName, parseTile, counts, BOT, Game, brain, LEVELS, STYLES } = MJ;
+const { tName, parseTile, counts, BOT, Game, RoundAborted, brain, LEVELS, STYLES } = MJ;
 const $ = s => document.querySelector(s);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -101,7 +101,7 @@ function buildSeats() {
   seatInfo = CFG.table.seats.map((v, s) => {
     if (v === 'me' && s === 0) return { name: '你', ai: playerName(), ab: '你', c: '#d9a520', kind: 'human' };
     const opp = CFG.opponents.find(o => o.id === v);
-    const look = typeof v === 'string' && v.startsWith('bot:') && CHARS[v.slice(4)] ? v.slice(4) : '';
+    const look = typeof v === 'string' && v.startsWith('bot:') && hasArt(v.slice(4)) ? v.slice(4) : '';
     if (look) {                                   // 指定了哪个 AI 娘的内置程序
       const title = CHARS[look].title || look;
       seen[title] = (seen[title] || 0) + 1;
@@ -677,11 +677,14 @@ let paused = false;
 // ---------- 重开一局：把正在打的这局作废 ----------
 // 这一局在等的东西（AI 的回复、你点牌、手动转述的弹窗）都和「中止信号」赛跑；点了重开，信号一响，旧的这局马上停。
 // 引擎每发一个事件、每停一下都会检查 aborting，抛出 RoundAborted 结束 playRound。
-class RoundAborted extends Error { constructor() { super('这局重开了'); this.name = 'RoundAborted'; } }
 let aborting = false, abortGate = null;
 function newAbortGate() { let rej; const p = new Promise((_, r) => { rej = r; }); p.catch(() => {}); abortGate = { p, rej }; }
 const orAbort = pr => abortGate ? Promise.race([pr, abortGate.p]) : pr;
-async function holdIfPaused() { while (paused && !aborting) await sleep(200); if (aborting) throw new RoundAborted(); }
+async function holdIfPaused() {
+  // 确认重开或编辑对手时先等一下，避免手动转述弹窗覆盖正在填写的表单。
+  while ((paused || ovKind === 'restart' || ovKind === 'edit') && !aborting) await sleep(100);
+  if (aborting) throw new RoundAborted();
+}
 async function wait(ms) {   // 一小段一小段地等，点了重开能马上停
   const end = Date.now() + ms;
   while (Date.now() < end) { if (aborting) throw new RoundAborted(); await sleep(Math.min(100, end - Date.now())); }
@@ -798,11 +801,16 @@ function aiAgent() {
       try {
         const j = parseReply(await askSeat(s, turnPrompt(g, s, ctx)));
         await minThink(s, t0);
+        await holdIfPaused();
         askOk(s); noteThink(s, j, !talkDue[s]);
         const a = String(j.action || 'discard').toLowerCase();
         const type = a === 'angang' || a.includes('暗') ? 'angang' : a === 'bugang' || a.includes('补') ? 'bugang' : a === 'hu' || a.includes('胡') ? 'hu' : 'discard';
         return { type, tile: parseTile(j.tile) };
-      } catch (e) { onAskError(s, e); return null; }
+      } catch (e) {
+        if (e instanceof RoundAborted) throw e;
+        await holdIfPaused();
+        onAskError(s, e); return null;
+      }
       finally { stopThinking(s); }
     },
     async decideReact(g, s, t, opts, from) {
@@ -820,13 +828,18 @@ function aiAgent() {
       try {
         const j = parseReply(await askSeat(s, reactPrompt(g, s, t, opts, from)));
         await minThink(s, t0);
+        await holdIfPaused();
         askOk(s);
         const a = String(j.action || 'pass').toLowerCase();
-        const type = a.includes('gang') || a.includes('杠') ? 'gang' : a.includes('peng') || a.includes('碰') ? 'peng' : 'pass';
+        const type = a === 'hu' || a.includes('胡') ? 'hu' : a.includes('gang') || a.includes('杠') ? 'gang' : a.includes('peng') || a.includes('碰') ? 'peng' : 'pass';
         noteThink(s, j, type === 'pass');
         if (type === 'pass') review.push({ s, act: `没碰 ${label(from)} 的 ${tName(t)}`, think: lastThink[s] });
         return { type };
-      } catch (e) { onAskError(s, e); return null; }
+      } catch (e) {
+        if (e instanceof RoundAborted) throw e;
+        await holdIfPaused();
+        onAskError(s, e); return null;
+      }
       finally { stopThinking(s); }
     }
   };
@@ -842,7 +855,7 @@ function manualAsk(s, prompt) {
       <textarea id="mPrompt" rows="8" readonly>${esc(prompt)}</textarea>
       <div class="btns"><button class="act go" data-ov="mcopy">复制提示词</button><span class="note" id="mCopied"></span></div>
       <textarea id="mReply" rows="4" placeholder="把网页版 AI 的回复粘贴到这里"></textarea>
-      <div class="btns"><button class="act go" data-ov="msubmit">提交</button><button class="act ghost" data-ov="mbot">这手让电脑代打</button></div>`);
+      <div class="btns"><button class="act go" data-ov="msubmit">提交</button><button class="act ghost" data-ov="mbot">这手让电脑代打</button><button class="act ghost" data-ov="mrestart">换人再开</button></div>`);
   });
 }
 
@@ -866,12 +879,18 @@ const human = {
     }));
   }
 };
-function resolveHuman(a) { const p = pending; pending = null; sel = -1; if (p) p.res(a); render(); }
+function resolveHuman(a) {
+  if (!pending || paused || aborting || ovKind) return;
+  const p = pending; pending = null; sel = -1; p.res(a); render();
+}
 
 // ---------- 牌局 ----------
 let fresh = null, revealed = false, running = false, statusText = '设置好座位就能开局', lastResult = null;
-let game = null;
-function newGame() {
+// 比分按四个座位的身份保存。两个同名对手仍是两个人，随机电脑换立绘不算换人。
+const seatKey = () => JSON.stringify(seatInfo.map(si => si.opp?.id || (si.kind === 'human' ? 'me' : si.fixed ? 'bot:' + si.char : 'bot')));
+let game = null, gameSeats = '';
+function newGame(restore = true) {
+  gameSeats = seatKey();
   game = new Game([HUMAN() ? human : aiAgent(), aiAgent(), aiAgent(), aiAgent()], {
     delay: wait,
     onEvent(ev, g) {
@@ -880,7 +899,8 @@ function newGame() {
       if (ev.type === 'gang' || ev.type === 'end') floatScores(g);
       if (ev.type === 'start') {
         sfx('shuffle'); queueFit(true); shuffleBgm(); bgmMood('play'); wallTalked = false;
-        { const hs = [0, 1, 2, 3].filter(isPlainBot); if (hs.length) setTimeout(() => autoSticker(pick(hs), ['hi'], 0.4, false, true), 1200); }
+        { const hs = [0, 1, 2, 3].filter(isPlainBot), round = roundSerial;
+          if (hs.length) setTimeout(() => { if (round === roundSerial && running) autoSticker(pick(hs), ['hi'], 0.4, false, true); }, 1200); }
         revealed = false; fresh = null;
         for (const s of Object.keys(face)) delete face[s];
       }
@@ -918,7 +938,7 @@ function newGame() {
         if (ev.from != null) setFace(ev.from, 'surprise', 1600);
         autoSticker(ev.seat, ['smug', 'taunt', 'laugh'], 0.45);
         if (ev.from != null) autoSticker(ev.from, ['shock', 'cry'], 0.3);
-        if (chatFreq() !== 'off') botLine(ev.seat, 'gang', 0.5, 300, false, { tile: tName(ev.tile) });
+        if (chatFreq() !== 'off') botLine(ev.seat, 'gang', 0.5, 300, false, ev.kind === 'angang' ? {} : { tile: tName(ev.tile) });
         maybeBanter(`${nm(ev.seat)} ${ev.kind === 'angang' ? '暗杠了一组' : ev.kind === 'bugang' ? '补杠了 ' + tName(ev.tile) : '杠了 ' + nm(ev.from) + ' 打出的 ' + tName(ev.tile)}`, ev.seat);
         if (seatInfo[ev.seat].kind !== 'human') review.push({ s: ev.seat, act: ev.kind === 'angang' ? '暗杠 ' + tName(ev.tile) : how, think: takeThink(ev.seat) });
       }
@@ -942,7 +962,7 @@ function newGame() {
           autoSticker(r.winner, [r.winSticker, 'smug', 'laugh'], 1, true);
           if (r.from != null) autoSticker(r.from, ['cry', 'speechless'], 0.7);
           { const others = [0, 1, 2, 3].filter(i => i !== r.winner && i !== r.from);   // 旁边的人鼓掌 / 吃惊
-            if (others.length) { const o = pick(others); setTimeout(() => autoSticker(o, selfDraw ? ['shock', 'clap'] : ['clap', 'shock'], 0.35), 1500); } }
+            if (others.length) { const o = pick(others); setTimeout(() => { if (lastResult === r) autoSticker(o, selfDraw ? ['shock', 'clap'] : ['clap', 'shock'], 0.35); }, 1500); } }
           if (chatFreq() !== 'off') {
             botLine(r.winner, 'win', 0.7, 900, true, r.from != null ? { who: nm(r.from), whoSeat: r.from } : {});
             const loser = r.from != null ? r.from : pick([0, 1, 2, 3].filter(i => i !== r.winner));
@@ -961,9 +981,11 @@ function newGame() {
       maybeBanter(`${nm(s)} 刚才${what}，被裁判驳回了`, s);
     }
   });
-  const sig = seatInfo.map(x => x.name).join('|');
+  if (!restore) return;
   const sv = load('mj-local-save', null);
-  if (sv && sv.sig === sig && Array.isArray(sv.scores) && sv.scores.length === 4 && sv.scores.every(Number.isFinite)) {
+  // 兼容旧存档，旧版只有显示名。
+  const sameSeats = sv && (sv.seats ? sv.seats === gameSeats : sv.sig === seatInfo.map(x => x.name).join('|'));
+  if (sameSeats && Array.isArray(sv.scores) && sv.scores.length === 4 && sv.scores.every(Number.isFinite)) {
     game.scores = sv.scores;
     if (Number.isInteger(sv.dealer) && sv.dealer >= 0 && sv.dealer < 4) game.dealer = sv.dealer;
     if (Number.isInteger(sv.roundNo) && sv.roundNo >= 0) game.roundNo = sv.roundNo;
@@ -991,20 +1013,24 @@ function floatScores(g) {
   }));
 }
 const takeThink = s => { const t = lastThink[s] || ''; lastThink[s] = ''; return t; };
-function saveScores() { store('mj-local-save', { sig: seatInfo.map(x => x.name).join('|'), scores: game.scores, dealer: game.dealer, roundNo: game.roundNo }); }
+function scoreState() { return { scores: game.scores.slice(), dealer: game.dealer, roundNo: game.roundNo }; }
+function saveScores() { store('mj-local-save', { seats: gameSeats, ...scoreState() }); }
 function stamp(s, text) { stamps[s] = { text, until: Date.now() + 1300 }; renderSeats(); setTimeout(renderSeats, 1350); }
 function setStatus(t) { statusText = t; const el = $('#status'); if (el) el.textContent = paused ? '已暂停 · ' + t : t; }
 
 async function startRound() {
-  if (running) return; running = true; closeOv(); closeHuShow(); showTab('table');
+  if (running || aborting) return;
+  closeOv(); closeHuShow(); showTab('table');
+  // 通过「下一局」或「重开」跳过设置时，也要使用最新名册，不能继续调用旧对手。
+  buildSeats(); buildScene();
+  if (gameSeats !== seatKey()) newGame(false);
+  const before = scoreState();
+  running = true; paused = false; lastResult = null;
   roundSerial++; newAbortGate();
-  lastBanter = 0;
+  lastBanter = lastAnyStk = 0;
   for (let s = 0; s < 4; s++) {
-    clearSpeechTimers(s);
     clearTimeout(stickerTimers[s]);
-    delete chatBusy[s]; delete lastStk[s]; delete lastThink[s];
-    talking[s] = false;
-    $('#c' + s + ' .speech')?.classList.remove('on');
+    delete lastStk[s]; delete lastThink[s]; delete stamps[s];
   }
   for (const k of Object.keys(down)) delete down[k];
   for (const k of Object.keys(errCount)) delete errCount[k];
@@ -1015,7 +1041,7 @@ async function startRound() {
   roundStartAt = Date.now(); lastSayAt = 0;
   for (const k of Object.keys(sinceTalk)) sinceTalk[k] = Math.floor(Math.random() * 3);   // 错开，别一开局大家同时说
   const opening = roundSerial;
-  setTimeout(() => { if (opening === roundSerial && running) eventTalk(`新的一局开始了，${nm(game.dealer)} 坐庄`, 'start', -1, 0.6); }, 1800);
+  setTimeout(() => { if (opening === roundSerial && running && !paused && !ovKind) eventTalk(`新的一局开始了，${nm(game.dealer)} 坐庄`, 'start', -1, 0.6); }, 1800);
   try {
     const res = await game.playRound();
     lastResult = res; saveScores();
@@ -1029,13 +1055,19 @@ async function startRound() {
     }, 1300);
   } catch (e) {
     if (!(e instanceof RoundAborted)) throw e;
-  } finally { running = false; pending = null; sel = -1; render(); }
+    // 杠分当场到账。放弃整局时清掉手牌和本局杠分，保留开局前的比分、庄家和局数。
+    roundSerial++;
+    game = Object.assign(new Game(game.agents, game.h), before);
+    fresh = null; revealed = false; review = [];
+    for (let s = 0; s < 4; s++) { delete stamps[s]; delete face[s]; delete down[s]; }
+    bgmMood('calm'); setStatus('本局已取消，可以重新开局');
+  } finally { running = false; pending = manualPending = null; sel = -1; render(); }
 }
 // 重开：先问一句（重开这一局 / 换人再开 / 取消），再等旧的这局停下
 function askRestart() {
   if (!running) return showSetup();
   openOv('restart', `<h2>重开一局？</h2>
-    <p class="lead">这一局的牌作废，重新洗牌发牌。比分不变（这局还没算分）。</p>
+    <p class="lead">这一局的牌作废，重新洗牌发牌。比分恢复到本局开始前，本局杠分也会撤销。</p>
     <div class="btns"><button class="act go" data-ov="restart" autofocus>重开这一局</button><button class="act ghost" data-ov="restartsetup">换人再开</button><button class="act ghost" data-ov="close">取消</button></div>`);
 }
 async function restartRound(toSetup) {
@@ -1284,6 +1316,11 @@ function midHTML() {
     <div class="duo">${ring}<div class="lastd">${l ? tileHTML(l.t, 'huge' + (pending && pending.kind === 'react' ? ' callme can' + (pending.opts.hu ? ' can-hu' : '') : '')) + `<span>${esc(label(l.seat))} 打出</span>` : '<span class="muted">还没人出牌</span>'}</div></div><i class="gl"></i>
     <div class="status" id="status" role="status">${esc((paused ? '已暂停 · ' : '') + statusText)}</div><div class="btns c">${btns}</div>`;
 }
+// 选牌、看提示只更新自己的手牌和按钮，保留其他三家的牌河与角色节点。
+function renderHand() {
+  $('#mebody').innerHTML = meHTML();
+  if (paused || aborting) for (const b of document.querySelectorAll('#mebody button')) b.disabled = true;
+}
 function renderSeats() {
   if (!game) return;
   for (const s of [0, 1, 2, 3]) {
@@ -1292,7 +1329,7 @@ function renderSeats() {
     updateChar(s);
   }
   $('#c0').hidden = HUMAN();
-  $('#mebody').innerHTML = meHTML();
+  renderHand();
   $('#me').classList.toggle('turn', HUMAN() && game.cur === 0 && !game.over);
   $('#me').classList.toggle('calling', !!pending && (pending.kind === 'react' || pending.ctx?.canHu || !!pending.ctx?.angang.length || !!pending.ctx?.bugang.length));
   $('#me').classList.toggle('spect', !HUMAN());
@@ -1373,13 +1410,15 @@ function render() { renderSeats(); }
 
 // ---------- 点击 ----------
 document.addEventListener('click', e => {
+  if (ovKind && !e.target.closest('#ov')) return;
+  if ((paused || aborting) && e.target.closest('#mebody')) return;
   const tab = e.target.closest('[data-tab]');
   if (tab) return showTab(tab.dataset.tab);
   const tile = e.target.closest('#me button.tile');
   if (tile && pending && pending.kind === 'turn') {
     const i = +tile.dataset.i;
     if (sel === i) return resolveHuman({ type: 'discard', tile: +tile.dataset.t });
-    sel = i; sfx('tick'); return renderSeats();
+    sel = i; sfx('tick'); return renderHand();
   }
   const b = e.target.closest('[data-act]'); if (!b) return;
   const a = b.dataset.act;
@@ -1408,18 +1447,14 @@ document.addEventListener('click', e => {
   if (a === 'hint' && pending) {
     const t = BOT.hint(game, 0);
     const btn = [...document.querySelectorAll('#me button.tile')].reverse().find(x => +x.dataset.t === t);
-    if (btn) { sel = +btn.dataset.i; renderSeats(); setStatus('电脑建议打 ' + tName(t) + '（再点一次就打出）'); }
+    if (btn) { sel = +btn.dataset.i; renderHand(); setStatus('电脑建议打 ' + tName(t) + '（再点一次就打出）'); }
     return;
   }
   if (a.startsWith('r-')) return resolveHuman({ type: a.slice(2) });
   if (a === 'add') return showEditor(null);
   if (a === 'edit') return showEditor(b.dataset.id);
-  if (a === 'del') {
-    const o = CFG.opponents.find(x => x.id === b.dataset.id);
-    if (o && confirm(`删除「${o.name}」？`)) { CFG.opponents = CFG.opponents.filter(x => x !== o); saveCfg(); renderRoster(); }
-    return;
-  }
-  if (a === 'saveProxy') { CFG.proxy = $('#proxyIn').value.trim(); saveCfg(); forgetOffline(); $('#proxyNote').textContent = '已保存。'; return; }
+  if (a === 'del') return deleteOpponent(b.dataset.id);
+  if (a === 'saveProxy') return saveProxy();
 });
 $('#talk').addEventListener('submit', e => {
   e.preventDefault();
@@ -1474,7 +1509,10 @@ function showTab(t) {
 let ovKind = null;
 function openOv(kind, html, cls = '') { ovKind = kind; $('#ovCard').className = 'card' + (cls ? ' ' + cls : ''); $('#ovCard').innerHTML = html; $('#ov').hidden = false; const f = $('#ovCard [autofocus]'); if (f) f.focus(); }
 function closeOv() { applySfx(); applyBgm(); closeOvRaw(); }
-function closeOvRaw() { ovKind = null; $('#ov').hidden = true; }
+function closeOvRaw() {
+  if (ovKind === 'edit') { editorDrafts.clear(); $('#eKey').value = ''; }
+  ovKind = null; $('#ov').hidden = true;
+}
 $('#ov').addEventListener('click', async e => {
   if (e.target.id === 'ov') { if (ovKind !== 'manual') closeOv(); return; }
   const b = e.target.closest('[data-ov]'); if (!b) return;
@@ -1494,15 +1532,23 @@ $('#ov').addEventListener('click', async e => {
   }
   if (a === 'msubmit' && manualPending) { const v = $('#mReply').value.trim(); if (!v) return; const p = manualPending; manualPending = null; closeOv(); p.res(v); }
   if (a === 'mbot' && manualPending) { const p = manualPending; manualPending = null; closeOv(); p.rej(new Error('skip')); }
+  if (a === 'mrestart' && manualPending && confirm('放弃这局，回到开局设置？比分会恢复到本局开始前。')) return restartRound(true);
   if (a === 'esave') return saveEditor();
   if (a === 'etest') return testEditor();
   if (a === 'emodels') return fetchModels();
 });
 $('#ov').addEventListener('change', e => {
-  if (e.target.id === 'eKind') syncEditorKind();
+  if (e.target.id === 'eKind') { resetEditorRequests(); syncEditorKind(); }
   if (e.target.id === 'ePlat') {
     const p = PLATFORMS[e.target.value];
-    $('#eBase').value = p.base; $('#eModel').value = p.model; $('#eProxy').checked = p.proxy;
+    resetEditorRequests();
+    // 密钥和接口地址一起切换，防止把上一个平台的密钥发给新平台。
+    const key = $('#eKey');
+    editorDrafts.set(key.dataset.platform, { key: key.value, base: $('#eBase').value, model: $('#eModel').value, proxy: $('#eProxy').checked });
+    key.dataset.platform = e.target.value;
+    const draft = editorDrafts.get(e.target.value) || p;
+    key.value = draft.key || '';
+    $('#eBase').value = draft.base; $('#eModel').value = draft.model; $('#eProxy').checked = draft.proxy;
     $('#eKeyUrl').innerHTML = p.keyUrl ? `去这里申请 Key：<a href="${p.keyUrl}" target="_blank" rel="noopener">${p.keyUrl}</a>` : '';
     if (!$('#eName').value.trim()) $('#eName').value = p.label.replace(/（.*$/, '');
   }
@@ -1529,6 +1575,8 @@ function seatOptions(s, cur) {
   const opt = ([v, t]) => `<option value="${esc(v)}"${v === cur ? ' selected' : ''}>${esc(t)}</option>`;
   const api = CFG.opponents.map(o => [o.id, `${o.name}（${KIND_TEXT[o.kind]}）`]);
   const local = [...builtinLooks().map(c => ['bot:' + c.id, `${c.title}（内置程序）`]), ['bot', '随机一个 AI 娘（内置程序）']];
+  // 座位上的对手或立绘被删除后，不能让浏览器自动选中第一个付费模型。
+  if (!(s === 0 && cur === 'me') && ![...api, ...local].some(([v]) => v === cur)) cur = 'bot';
   return (s === 0 ? opt(['me', '我自己上桌']) : '')
     + (api.length ? `<optgroup label="接 API / 命令行：用模型本人，要 Key 或会员额度">${api.map(opt).join('')}</optgroup>` : '')
     + `<optgroup label="内置程序：不花钱、不联网，电脑自己打">${local.map(opt).join('')}</optgroup>`;
@@ -1563,8 +1611,9 @@ function showSetup() {
   const cont = game && game.roundNo > 0;
   const preview = Object.values(CHARS).find(c => ACTION_SLOTS.some(([k]) => c.files['portrait-' + k]));
   openOv('setup', `<h2>${cont ? '下一局' : '开一桌'}</h2>
+    ${configIssue ? `<p class="warn">${esc(configIssue)} 目前可临时用内置程序玩，设置不会保存。</p>` : ''}
     <p class="lead">四个座位各选一位。南家选「我自己」就是你上桌，选 AI 就是看 AI 们打。</p>
-    <label class="inline">你的名字 <input id="nameIn" maxlength="12" placeholder="玩家（AI 们会这样叫你，可以不填）" value="${esc((t.playerName || '').trim())}"></label>
+    <label class="inline">你的名字 <input id="nameIn" maxlength="12" placeholder="玩家（AI 们会这样叫你，可以不填）" value="${esc(String(t.playerName || '').trim())}"></label>
     <div id="setupForm" class="setup">${[0, 2, 1, 3].map(s => `<label><span class="pos">${s === 0 ? '南家（底下）' : POS[s]}</span><span class="pick"><select data-seat="${s}">${seatOptions(s, t.seats[s])}</select><select data-style="${s}" aria-label="性格">${styleOptions(seatStyle(s))}</select></span><span class="hint"></span></label>`).join('')}</div>
     <label class="chk"><input type="checkbox" id="godIn"${t.god ? ' checked' : ''}> 上帝视角：看所有人的牌（观战用）</label>
     <label class="chk"><input type="checkbox" id="cmtIn"${t.comments !== false ? ' checked' : ''}> 每局结束让 AI 说一句感言（多调用一次）</label>
@@ -1590,12 +1639,7 @@ async function goFromSetup() {
   CFG.table.sfx = $('#sfxIn').value; applySfx();
   CFG.table.bgm = $('#bgmIn').value; CFG.table.bgmStyle = $('#bgmStyleIn').value; applyBgm();
   saveCfg();
-  const before = seatInfo.map(x => x.name + (x.opp ? x.opp.id : '')).join('|');
-  buildSeats(); buildScene();
-  const after = seatInfo.map(x => x.name + (x.opp ? x.opp.id : '')).join('|');
-  if (!game || before !== after || (game.agents[0] === human) !== HUMAN()) newGame();
-  render();
-  startRound();
+  return startRound();
 }
 // ---------- 胡牌喜报（12-06）：胡了先在牌桌上弹一张红金「喜报」，点一下（或 8 秒后）再看结算 ----------
 // 和德州的高光卡不一样的地方：卡片从赢家座位飞出来；手牌一张张翻开（副露、手牌、胡的那张分开放）；
@@ -1736,7 +1780,40 @@ function showRules() {
 }
 
 // ---------- 对手名册 ----------
-function saveCfg() { return api('/api/config', CFG); }
+// 开局、音量、名册共用一个配置文件。按操作顺序保存，避免慢请求把新设置覆盖掉。
+let configIssue = '', configWrites = Promise.resolve();
+function saveCfg(change, msg) {
+  configWrites = configWrites.then(async () => {
+    const patch = change ? change() : {};
+    let error = configIssue;
+    if (!error) {
+      try {
+        const r = await api('/api/config', { ...CFG, ...patch });
+        if (!r.ok) error = r.error || '保存失败，请重试。';
+      } catch { error = '无法连接本地服务器，请检查启动窗口是否还开着。'; }
+    }
+    if (error) {
+      if (msg) msg.textContent = '未保存。' + error;
+      else if (!configIssue) notice('设置未保存。' + error);
+      return false;
+    }
+    Object.assign(CFG, patch);
+    return true;
+  });
+  return configWrites;
+}
+async function saveProxy() {
+  const proxy = $('#proxyIn').value.trim(), msg = $('#proxyNote');
+  msg.textContent = '正在保存…';
+  if (await saveCfg(() => ({ proxy }), msg)) { forgetOffline(); msg.textContent = '已保存。'; }
+}
+async function deleteOpponent(id) {
+  const o = CFG.opponents.find(x => x.id === id);
+  if (!o || !confirm(`删除「${o.name}」？`)) return;
+  if (!await saveCfg(() => ({ opponents: CFG.opponents.filter(x => x.id !== id) }), $('#proxyNote'))) return;
+  seatInfo.forEach((si, s) => { if (si.opp?.id === id) down[s] = true; });
+  renderRoster(); render();
+}
 function oppSummary(o) {
   if (o.kind === 'cli') return `订阅命令行 · ${o.cli}${o.model ? ' · ' + o.model : ''}`;
   if (o.kind === 'manual') return '手动转述（网页版 AI，复制粘贴）';
@@ -1763,11 +1840,18 @@ function renderRoster() {
       <p class="note">需要先装 Node.js（https://nodejs.org/）。Codex：${CLIS.codex.install}。Claude Code：${CLIS.claude.install}。Gemini CLI：${CLIS.gemini.install}。装好后重启 start.bat。</p></div>
     <div class="opps">${cards}</div>`;
 }
-let editing = null;
+let editing = null, editorRequest = 0;
+const editorDrafts = new Map();
+function resetEditorRequests() {
+  editorRequest++;
+  $('#eModels').innerHTML = '';
+  $('#eMsg').textContent = '';
+}
 function showEditor(id) {
   const o = id ? CFG.opponents.find(x => x.id === id) : { id: '', name: '', kind: 'api', platform: 'deepseek', base: PLATFORMS.deepseek.base, key: '', model: PLATFORMS.deepseek.model, proxy: false, cli: 'codex', args: '', persona: '' };
   editing = id || null;
-  const plat = o.platform || 'deepseek';
+  const plat = Object.hasOwn(PLATFORMS, o.platform) ? o.platform : o.platform ? 'custom' : 'deepseek';
+  editorDrafts.clear(); editorRequest++;
   openOv('edit', `<h2>${id ? '编辑对手' : '添加对手'}</h2>
     <form id="eForm" class="form" onsubmit="return false">
     <label>名字<input id="eName" value="${esc(o.name)}" placeholder="比如 GPT、Claude、DeepSeek"></label>
@@ -1776,7 +1860,7 @@ function showEditor(id) {
       <label>平台<select id="ePlat">${Object.entries(PLATFORMS).map(([k, p]) => `<option value="${k}"${plat === k ? ' selected' : ''}>${p.label}</option>`).join('')}</select></label>
       <p class="note" id="eKeyUrl">${PLATFORMS[plat].keyUrl ? `去这里申请 Key：<a href="${PLATFORMS[plat].keyUrl}" target="_blank" rel="noopener">${PLATFORMS[plat].keyUrl}</a>` : ''}</p>
       <label>接口地址<input id="eBase" value="${esc(o.base || '')}" spellcheck="false"></label>
-      <label>API Key<input id="eKey" type="password" value="${esc(o.key || '')}" autocomplete="off" placeholder="sk-..."></label>
+      <label>API Key<input id="eKey" data-platform="${plat}" type="password" value="${esc(o.key || '')}" autocomplete="off" placeholder="sk-..."></label>
       <label>模型名<span class="pair"><input id="eModel" list="eModels" value="${esc(o.model || '')}" spellcheck="false"><button class="act ghost" data-ov="emodels" type="button">获取模型列表</button></span></label>
       <datalist id="eModels"></datalist>
     </div>
@@ -1809,26 +1893,35 @@ function editorOpp() {
   return o;
 }
 async function saveEditor() {
-  const o = editorOpp();
-  const i = CFG.opponents.findIndex(x => x.id === o.id);
-  if (i >= 0) CFG.opponents[i] = o; else CFG.opponents.push(o);
-  await saveCfg(); forgetOffline(); refreshCli(); closeOv(); renderRoster();
-  if (!running && game) { buildSeats(); buildScene(); render(); }
+  const o = editorOpp(), msg = $('#eMsg'), button = $('[data-ov="esave"]');
+  button.disabled = true; editorRequest++; msg.textContent = '正在保存…';
+  const saved = await saveCfg(() => {
+    const opponents = CFG.opponents.slice(), i = opponents.findIndex(x => x.id === o.id);
+    if (i >= 0) opponents[i] = o; else opponents.push(o);
+    return { opponents };
+  }, msg);
+  button.disabled = false;
+  if (!saved) return;
+  forgetOffline(); refreshCli();
+  if (ovKind === 'edit' && $('#eMsg') === msg) closeOv();
+  renderRoster();
 }
 async function testEditor() {
-  const o = editorOpp();
+  const o = editorOpp(), request = ++editorRequest;
   if (o.kind === 'manual') { $('#eMsg').textContent = '手动转述不需要测试。'; return; }
   $('#eMsg').textContent = '正在问它…（命令行方式可能要等十几秒）';
   const t0 = Date.now();
   try {
     const r = await api('/api/ask', { opp: o, prompt: '这是连接测试。请只回复两个字：在呢' });
+    if (request !== editorRequest || ovKind !== 'edit') return;
     $('#eMsg').textContent = r.ok ? `✓ 连上了（${((Date.now() - t0) / 1000).toFixed(1)} 秒）。它说：${String(r.text).trim().slice(0, 60)}` : '✗ ' + r.error;
-  } catch (e) { $('#eMsg').textContent = '✗ 本地服务器没响应：黑窗口是不是关了？'; }
+  } catch (e) { if (request === editorRequest && ovKind === 'edit') $('#eMsg').textContent = '✗ 本地服务器没响应：黑窗口是不是关了？'; }
 }
 async function fetchModels() {
-  const o = editorOpp();
+  const o = editorOpp(), request = ++editorRequest;
   $('#eMsg').textContent = '正在获取模型列表…';
-  const r = await api('/api/models', { opp: o });
+  const r = await api('/api/models', { opp: o }).catch(() => ({ ok: false, error: '本地服务器没响应：黑窗口是不是关了？' }));
+  if (request !== editorRequest || ovKind !== 'edit') return;
   if (!r.ok) { $('#eMsg').textContent = '✗ ' + r.error; return; }
   $('#eModels').innerHTML = r.models.map(m => `<option value="${esc(m)}">`).join('');
   $('#eMsg').textContent = `找到 ${r.models.length} 个模型。点「模型名」输入框，从下拉里挑一个（也可以直接打字搜）。`;
@@ -2058,9 +2151,10 @@ async function processAndUpload(file, slot) {
   try {
     const img = await loadImg(url), rm = !$('#rmWhite') || $('#rmWhite').checked;
     if (slot === 'atlas') {
-      const R = Math.max(1, +$('#atR').value || 3), C = Math.max(1, +$('#atC').value || 4);
+      const size = (id, fallback) => Math.max(1, Math.min(6, Math.floor(+$(id).value || fallback)));
+      const R = size('#atR', 3), C = size('#atC', 4);
       const cw = img.naturalWidth / C, chh = img.naturalHeight / R;
-      let n = 0;
+      let n = 0, lastUpload;
       for (let r = 0; r < R; r++) for (let c = 0; c < C; c++) {
         if (n >= STICKERS.length) break;
         let cv = toCanvas(img, c * cw, r * chh, cw, chh, 1024);
@@ -2068,11 +2162,14 @@ async function processAndUpload(file, slot) {
         cv = cropAlpha(cv, 0.04); cv = toCanvas(cv, 0, 0, cv.width, cv.height, 512);
         charMsg(`正在切第 ${n + 1} 个表情包…`);
         const res = await api('/api/char/upload', { id: cid, slot: 'stickers/' + STICKERS[n][0], data: cv.toDataURL('image/png') });
-        if (!res.ok) { charMsg('✗ ' + res.error); return; }
+        if (!res.ok) {
+          if (lastUpload) await afterCharChange(lastUpload);
+          charMsg(`已导入 ${n} 个表情包，第 ${n + 1} 个失败。${res.error}`); return;
+        }
+        lastUpload = res;
         n++;
       }
-      await afterCharChange(await api('/api/chars'));
-      charMsg(`导入了 ${n} 个表情包。哪个切歪了，就单独点那个格子重新上传。`);
+      if (lastUpload && await afterCharChange(lastUpload)) charMsg(`导入了 ${n} 个表情包。哪个切歪了，就单独点那个格子重新上传。`);
       return;
     }
     const isPortrait = slot.startsWith('portrait');
@@ -2144,6 +2241,10 @@ async function startupJSON(path, ms) {
   const timer = setTimeout(() => controller.abort(), ms);
   try {
     const reply = await fetch(path, { cache: 'no-store', signal: controller.signal });
+    if (path === '/api/config' && !reply.ok) {
+      const r = await reply.json();
+      if (r.error) { configIssue = r.error; return {}; }
+    }
     if (!reply.ok) throw new Error(path + ' ' + reply.status);
     return await reply.json();
   } finally { clearTimeout(timer); }

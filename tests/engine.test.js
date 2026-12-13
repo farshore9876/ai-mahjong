@@ -1,3 +1,4 @@
+const assert = require('node:assert/strict');
 const MJ = require('../web/engine.js');
 const { counts, isWin, shanten, parseTile, tName, fanOf } = MJ;
 const T = s => s.split(' ').filter(Boolean).map(parseTile);
@@ -42,6 +43,23 @@ const CTX = { drew: true, canHu: false, angang: [], bugang: [] };
 const riskOf = (g, t) => { const v = g.visible(), c = counts(g.players[0].hand), seen = new Int8Array(34); for (let x = 0; x < 34; x++) seen[x] = v[x] + c[x]; return [1, 2, 3].reduce((a, o) => a + MJ.threatOf(g, o) * MJ.dangerOf(g, seen, t, o), 0); };
 const after = (g, t) => { const h = g.players[0].hand.slice(); h.splice(h.indexOf(t), 1); return shanten(counts(h), g.players[0].melds.length); };
 const THREAT = { 2: { melds: '中 9条', river: '北 西 1万 5万 2条 南 7条 3筒 6筒 东 8万' } };
+{ // 听 3万还是 5万？对手暗杠了哪张，不能改变提示、电脑决策或清一色风险判断。
+  const g = table({ me: '2万 4万 6万 1筒 2筒 3筒 4筒 5筒 6筒 7筒 8筒 9筒 东 东', opp: { 1: { melds: '9万' } } });
+  const kong = { type: 'gang', tile: parseTile('5万'), hidden: true };
+  g.players[1].melds.push(kong);
+  eq(g.visible()[kong.tile], 0, '暗杠牌面不属于公开信息');
+  eq(g.visible(0)[kong.tile], 0, '看不见对手的暗杠牌面');
+  eq(g.visible(1)[kong.tile], 4, '能数清自己暗杠的四张牌');
+  eq(g.visible(0)[parseTile('9万')], 3, '公开的碰牌照常计数');
+  const hint = MJ.BOT.hint(g, 0), move = NORMAL.decideTurn(g, 0, CTX).tile;
+  const risk = MJ.dangerOf(g, g.visible(0), parseTile('2万'), 1);
+  kong.tile = parseTile('北');
+  eq(MJ.BOT.hint(g, 0), hint, '提示不看对手暗杠');
+  eq(NORMAL.decideTurn(g, 0, CTX).tile, move, '电脑出牌不看对手暗杠');
+  eq(MJ.dangerOf(g, g.visible(0), parseTile('2万'), 1), risk, '防守不看对手暗杠的花色');
+  kong.hidden = false;
+  eq(g.visible(0)[kong.tile], 4, '明杠的四张牌公开');
+}
 { // 开局没人有威胁：高手和一般打得一样
   const g = table({ me: '2万 3万 4万 6万 7万 3条 4条 5筒 5筒 7筒 9筒 东 东 5条', opp: { 2: { river: '北 西 1万' } }, wall: 70 });
   eq(EXPERT.decideTurn(g, 0, CTX).tile, NORMAL.decideTurn(g, 0, CTX).tile, '开局：高手 = 一般');
@@ -119,8 +137,8 @@ const VN = MJ.brain('varied', 'normal'), VE = MJ.brain('varied', 'expert');
   eq(MJ.currentStyle(bad, 0), 'cautious', '一局之内不换');
   const good = deal(...GOOD); VE.decideTurn(good, 0, CTX);
   eq(MJ.currentStyle(good, 0), 'steady', '多变高手：起手好，这局用稳健');
-  const seen = new Set();   // 一般：随手抽、不看牌——同一手好牌发 60 次，别的性格都会抽到
-  for (let i = 0; i < 60; i++) { const g = deal(...GOOD); VN.decideTurn(g, 0, CTX); seen.add(MJ.currentStyle(g, 0)); }
+  const seen = new Set(), random = rng(42);   // 固定种子，避免偶尔漏抽某个性格导致误报
+  for (let i = 0; i < 60; i++) { const g = deal(...GOOD); g.h.random = random; VN.decideTurn(g, 0, CTX); seen.add(MJ.currentStyle(g, 0)); }
   eq(seen.size, Object.keys(MJ.STYLES).length - 1, '多变一般：随手抽，别的性格都会抽到（好牌也可能抽到谨慎）');
   eq(MJ.currentStyle(table({ me: GOOD[0] }), 0), '', '还没出手时没选');
 }
@@ -344,6 +362,24 @@ async function duel(A, B, rounds, seed) {
   return stat;
 }
 (async () => {
+  { // 重开不是断线：等出牌、等碰杠胡时都不能由电脑擅自代打。
+    const cancel = async () => { throw new MJ.RoundAborted(); };
+    const failed = async () => { throw new Error('请求超时'); };
+    const invalid = [];
+    const g = new MJ.Game([{ decideTurn: cancel, decideReact: cancel }], {
+      onInvalid: (s, a, fb) => invalid.push([s, a.type, fb.type]),
+    });
+    const turn = () => g.askTurn(0, { ...CTX, canHu: true });
+    const react = () => g.askReact(0, parseTile('东'), { hu: true, peng: false, gang: false }, 3);
+    await assert.rejects(turn, MJ.RoundAborted);
+    await assert.rejects(react, MJ.RoundAborted);
+    g.agents[0] = { decideTurn: failed, decideReact: failed };
+    eq((await turn()).type, 'hu', '出牌超时仍由电脑代打');
+    eq((await react()).type, 'hu', '回应超时仍由电脑代打');
+    g.agents[0].decideReact = () => ({ type: 'gang' });
+    eq((await react()).type, 'hu', '违规喊杠时电脑代打');
+    assert.deepEqual(invalid, [[0, 'gang', 'hu']], '只对违规操作发出裁判提示');
+  }
   await duel(NORMAL, EXPERT, 500, 20261205);
   const c = await duel(CN, CE, 500, 20261206);
   ok(c[CE.label].分 > c[CN.label].分, '谨慎防守：高手总分应该比一般高');

@@ -8,6 +8,7 @@
 4. 管理角色素材（立绘、表情差分、表情包），存在 web/assets/characters/。
 """
 import base64
+import copy
 import hashlib
 import json
 import os
@@ -23,6 +24,7 @@ import time
 import urllib.error
 import urllib.request
 import webbrowser
+from contextlib import contextmanager
 from functools import lru_cache
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
@@ -58,6 +60,19 @@ class AskError(Exception):
     pass
 
 
+@contextmanager
+def atomic_writer(path, mode, encoding=None):
+    # 同目录写完再替换；写入或替换失败时保留原文件，清理可能含 Key 的临时文件。
+    tmp = tempfile.NamedTemporaryFile(mode=mode, encoding=encoding, dir=os.path.dirname(path),
+                                      prefix=os.path.basename(path) + ".", suffix=".tmp", delete=False)
+    try:
+        with tmp:
+            yield tmp
+        os.replace(tmp.name, path)
+    finally:
+        unlink_if_present(tmp.name)
+
+
 # ---------- 角色素材 ----------
 # 内置静态素材用 WebP，自定义上传可用 PNG，表情包可以用 GIF。
 DEFAULT_CHARS = [
@@ -89,7 +104,7 @@ def ensure_chars():
 def write_meta(cid, meta):
     d = os.path.join(CHAR_DIR, cid)
     os.makedirs(os.path.join(d, "stickers"), exist_ok=True)
-    with open(os.path.join(d, "meta.json"), "w", encoding="utf-8") as f:
+    with atomic_writer(os.path.join(d, "meta.json"), "w", encoding="utf-8") as f:
         json.dump({"title": str(meta.get("title") or cid)[:30], "persona": str(meta.get("persona") or "")[:200],
                    "credit": str(meta.get("credit") or "")[:120]}, f, ensure_ascii=False, indent=2)
 
@@ -207,14 +222,8 @@ def save_image(cid, slot, data_url):
         if not os.path.isdir(char_path(cid)):
             write_meta(cid, {"title": cid})
         os.makedirs(os.path.dirname(fp), exist_ok=True)
-        with tempfile.NamedTemporaryFile(dir=os.path.dirname(fp), delete=False) as f:
-            tmp = f.name
-            try:
-                f.write(raw)
-                f.close()
-                os.replace(tmp, fp + "." + ext)
-            finally:
-                unlink_if_present(tmp)
+        with atomic_writer(fp + "." + ext, "wb") as f:
+            f.write(raw)
         if slot.startswith("stickers/"):
             unlink_if_present(fp + (".gif" if ext == "png" else ".png"))
         unlink_if_present(fp + ".webp")
@@ -227,32 +236,52 @@ def unlink_if_present(path):
         pass
 
 
-def load_config():
-    with LOCK:
-        if not os.path.exists(CFG_PATH):
-            save_config_unlocked(DEFAULT_CONFIG)
-            return json.loads(json.dumps(DEFAULT_CONFIG))
-        try:
-            with open(CFG_PATH, "r", encoding="utf-8-sig") as f:
-                cfg = json.load(f)
-        except (OSError, ValueError):
-            cfg = None
-        if not isinstance(cfg, dict):
-            return json.loads(json.dumps(DEFAULT_CONFIG))
+def valid_config(cfg):
+    return (isinstance(cfg, dict) and isinstance(cfg.get("table"), dict)
+            and isinstance(cfg.get("opponents"), list)
+            and all(isinstance(o, dict) and isinstance(o.get("id"), str) and o["id"] for o in cfg["opponents"]))
+
+
+def read_config_unlocked():
+    try:
+        with open(CFG_PATH, encoding="utf-8-sig") as f:
+            cfg = json.load(f)
+    except FileNotFoundError:
+        return None
+    except OSError:
+        raise AskError("读不到 config.json，请检查文件权限后刷新页面。") from None
+    except ValueError:
+        cfg = None
+    if isinstance(cfg, dict):
         for k, v in DEFAULT_CONFIG.items():
-            cfg.setdefault(k, json.loads(json.dumps(v)))
-        return cfg
+            if k not in cfg:
+                cfg[k] = copy.deepcopy(v)
+    if not valid_config(cfg):
+        raise AskError("config.json 格式有误，原文件已保留。请先备份并修复文件，再刷新页面。")
+    return cfg
 
 
 def save_config_unlocked(cfg):
-    tmp = CFG_PATH + ".tmp"
-    with open(tmp, "w", encoding="utf-8") as f:
-        json.dump(cfg, f, ensure_ascii=False, indent=2)
-    os.replace(tmp, CFG_PATH)
+    try:
+        with atomic_writer(CFG_PATH, "w", encoding="utf-8") as f:
+            json.dump(cfg, f, ensure_ascii=False, indent=2)
+    except OSError:
+        raise AskError("保存不了 config.json，请检查游戏文件夹的写入权限和磁盘空间。") from None
+
+
+def load_config():
+    with LOCK:
+        cfg = read_config_unlocked()
+        if cfg is None:
+            save_config_unlocked(DEFAULT_CONFIG)
+            return copy.deepcopy(DEFAULT_CONFIG)
+        return cfg
 
 
 def save_config(cfg):
     with LOCK:
+        # 开局或调音量也会自动保存；不要用默认设置覆盖读不出来的名册。
+        read_config_unlocked()
         save_config_unlocked(cfg)
 
 
@@ -413,7 +442,10 @@ class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         path, _, query = self.path.partition("?")
         if path == "/api/config":
-            return self.send_json(load_config())
+            try:
+                return self.send_json(load_config())
+            except AskError as e:
+                return self.send_json({"ok": False, "error": str(e)}, 500)
         if path == "/api/cli":
             return self.send_json(cli_status())
         if path == "/api/chars":
@@ -441,15 +473,23 @@ class Handler(BaseHTTPRequestHandler):
             body = self.read_json()
         except Exception:
             return self.send_json({"ok": False, "error": "请求格式不对"}, 400)
+        if not isinstance(body, dict):
+            return self.send_json({"ok": False, "error": "请求格式不对"}, 400)
         if path == "/api/config":
-            save_config(body)
+            if not valid_config(body):
+                return self.send_json({"ok": False, "error": "配置格式不对，未保存。"}, 400)
+            try:
+                save_config(body)
+            except AskError as e:
+                return self.send_json({"ok": False, "error": str(e)}, 500)
             return self.send_json({"ok": True})
         if path.startswith("/api/char/"):
             try:
                 cid = body.get("id") or ""
                 if path == "/api/char/meta":
                     char_path(cid)
-                    write_meta(cid, body)
+                    with LOCK:
+                        write_meta(cid, body)
                 elif path == "/api/char/upload":
                     save_image(cid, body.get("slot"), body.get("data"))
                 elif path == "/api/char/remove":
@@ -462,14 +502,20 @@ class Handler(BaseHTTPRequestHandler):
                             unlink_if_present(fp + ".gif")
                 elif path == "/api/char/delete":
                     d = char_path(cid)
-                    if os.path.isdir(d):
-                        shutil.rmtree(d)
+                    with LOCK:
+                        if os.path.isdir(d):
+                            shutil.rmtree(d)
                 else:
                     raise AskError("没有这个接口")
                 return self.send_json({"ok": True, "chars": list_chars()})
             except AskError as e:
                 return self.send_json({"ok": False, "error": str(e)})
-        cfg = load_config()
+            except OSError:
+                return self.send_json({"ok": False, "error": "角色素材操作失败，请检查文件权限和磁盘空间。"}, 500)
+        try:
+            cfg = load_config()
+        except AskError as e:
+            return self.send_json({"ok": False, "error": str(e)}, 500)
         opp = body.get("opp") or {}
         if path == "/api/ask":
             t0 = time.time()
@@ -495,7 +541,10 @@ class Handler(BaseHTTPRequestHandler):
 
 
 def main():
-    load_config()
+    try:
+        load_config()
+    except AskError as e:
+        print(e)
     ensure_chars()
     port = PORT
     server = None
